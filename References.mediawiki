@@ -1,9 +1,9 @@
 {| id="qs_table" border="1"
 ! width="40%" | Author
-! width="30%" | Title
+! width="40%" | Title
 ! width="5%" | Year
-! width="10%" | Journal/Proceedings
-! width="10%" | Reftype
+! width="5%" | Journal/Proceedings
+! width="5%" | Reftype
 ! width="5%" | DOI/URL
 |- id="Cameron110387" class="entry"
 | Cameron, D.L., Schroeder, J., Penington, J.S., Do, H., Molania, R., Dobrovic, A., Speed, T.P. and Papenfuss, A.T.
