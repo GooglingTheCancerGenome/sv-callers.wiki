@@ -1,12 +1,12 @@
 {| id="qs_table" border="1"
-! width="10%" | Author
-! width="70%" | Title
+! width="30%" | Author
+! width="40%" | Title
 ! width="5%" | Year
 ! width="5%" | Journal/Proceedings
-! width="5%" | Reftype
-! width="5%" | DOI/URL
+! width="10%" | Reftype
+! width="10%" | DOI/URL
 |- id="Cameron110387" class="entry"
-| Cameron, D.L. et al. (2016)
+| Cameron, D.L. et al.
 | GRIDSS: sensitive and specific genomic rearrangement detection using positional de Bruijn graph assembly
 | 2017
 | bioRxiv
