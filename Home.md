@@ -1,6 +1,6 @@
 Welcome to the sv-callers wiki!
 
-[IAP Pipeline](https://github.com/UMCUGenetics)
+[Illumina Analysis Pipeline](https://github.com/UMCUGenetics)
 
 [Manta](https://github.com/Illumina/manta/blob/master/docs/userGuide/README.md)
 
