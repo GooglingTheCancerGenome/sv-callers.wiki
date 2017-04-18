@@ -14,7 +14,7 @@
 |
 [http://doi.org/10.1101/110387 DOI] [http://biorxiv.org/content/early/2017/02/21/110387 URL]
 |- id="Chen_2015" class="entry"
-| Chen, X., Schulz-Trieglaff, O., Shaw, R., Barnes, B., Schlesinger, F., K&allberg, M., Cox, A.J., Kruglyak, S. and Saunders, C.T.
+| Chen, X., Schulz-Trieglaff, O., Shaw, R., Barnes, B., Schlesinger, F., K&auml;llberg, M., Cox, A.J., Kruglyak, S. and Saunders, C.T.
 | Manta: rapid detection of structural variants and indels for germline and cancer sequencing applications
 | 2015
 | Bioinformatics<br />Vol. 32(8), pp. 1220-1222
