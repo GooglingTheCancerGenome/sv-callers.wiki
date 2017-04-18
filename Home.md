@@ -10,9 +10,7 @@ Welcome to the sv-callers wiki!
 
 [GRIDSS](https://github.com/PapenfussLab/gridss)
 
-[WHAM](https://github.com/zeeev/wham)
-a caller to perhaps test?
-
+[WHAM](https://github.com/zeeev/wham): a caller to perhaps test?
 
 In silico simulations:
 tools for adding mutations to *.bam files, used for testing mutation callers
