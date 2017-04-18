@@ -1,6 +1,6 @@
 {| id="qs_table" border="1"
-! width="35%" | Author
-! width="35%" | Title
+! width="40%" | Author
+! width="30%" | Title
 ! width="5%" | Year
 ! width="10%" | Journal/Proceedings
 ! width="10%" | Reftype
