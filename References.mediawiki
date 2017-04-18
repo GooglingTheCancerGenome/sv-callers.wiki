@@ -1,12 +1,12 @@
 {| id="qs_table" border="1"
-! width="40%" | Author
-! width="30%" | Title
+! width="30%" | Author
+! width="40%" | Title
 ! width="5%" | Year
 ! width="10%" | Journal/Proceedings
 ! width="10%" | Reftype
 ! width="5%" | DOI/URL
 |- id="Cameron110387" class="entry"
-| Cameron, D.L., Schroeder, J., Penington, J.S., Do, H., Molania, R., Dobrovic, A., Speed, T.P. and Papenfuss, A.T.
+| Cameron, D.L. et al. (2016)
 | GRIDSS: sensitive and specific genomic rearrangement detection using positional de Bruijn graph assembly
 | 2017
 | bioRxiv
@@ -14,7 +14,7 @@
 |
 [http://doi.org/10.1101/110387 DOI] [http://biorxiv.org/content/early/2017/02/21/110387 URL]
 |- id="Chen_2015" class="entry"
-| Chen, X., Schulz-Trieglaff, O., Shaw, R., Barnes, B., Schlesinger, F., K&auml;llberg, M., Cox, A.J., Kruglyak, S. and Saunders, C.T.
+| Chen, X. et al.
 | Manta: rapid detection of structural variants and indels for germline and cancer sequencing applications
 | 2015
 | Bioinformatics<br />Vol. 32(8), pp. 1220-1222
@@ -22,7 +22,7 @@
 |
 [http://doi.org/10.1093/bioinformatics/btv710 DOI]
 |- id="Layer_2014" class="entry"
-| Layer, R.M., Chiang, C., Quinlan, A.R. and Hall, I.M.
+| Layer, R.M. et al.
 | LUMPY: a probabilistic framework for structural variant discovery
 | 2014
 | Genome Biology<br />Vol. 15(6), pp. R84
@@ -30,7 +30,7 @@
 |
 [http://doi.org/10.1186/gb-2014-15-6-r84 DOI]
 |- id="Rausch_2012" class="entry"
-| Rausch, T., Zichner, T., Schlattl, A., Stutz, A.M., Benes, V. and Korbel, J.O.
+| Rausch, T. et al.
 | DELLY: structural variant discovery by integrated paired-end and split-read analysis
 | 2012
 | Bioinformatics<br />Vol. 28(18), pp. i333-i339
