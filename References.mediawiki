@@ -1,8 +1,8 @@
 {| id="qs_table" border="1"
-! width="30%" | Author
+! width="40%" | Author
 ! width="30%" | Title
 ! width="5%" | Year
-! width="20%" | Journal/Proceedings
+! width="10%" | Journal/Proceedings
 ! width="10%" | Reftype
 ! width="5%" | DOI/URL
 |- id="Cameron110387" class="entry"
