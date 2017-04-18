@@ -1,9 +1,9 @@
 {| id="qs_table" border="1"
-! width="20%" | Author
-! width="50%" | Title
+! width="10%" | Author
+! width="70%" | Title
 ! width="5%" | Year
-! width="10%" | Journal/Proceedings
-! width="10%" | Reftype
+! width="5%" | Journal/Proceedings
+! width="5%" | Reftype
 ! width="5%" | DOI/URL
 |- id="Cameron110387" class="entry"
 | Cameron, D.L. et al. (2016)
