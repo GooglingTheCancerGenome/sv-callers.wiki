@@ -17,6 +17,8 @@ NGS structural variant (SV) callers
 
 * [GATK4](https://github.com/broadinstitute/gatk) (Java)
 
+* [MetaSV](https://github.com/bioinform/metasv)
+
 
 Benchmark/simulation tools
 --------------------------
