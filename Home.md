@@ -20,10 +20,14 @@ NGS structural variant (SV) callers
 * [MetaSV](https://github.com/bioinform/metasv)
 
 
-Benchmark/simulation tools
+Benchmarks/simulation tools
 --------------------------
 
 * [bamsurgeon](https://github.com/adamewing/bamsurgeon)
+
+* http://bcb.io/2015/03/05/cancerval/
+
+* [ICGC-TCGA DREAM Mutation Calling challenge](https://www.synapse.org/#!Synapse:syn312572)
 
 
 Alignment/variant call formats
