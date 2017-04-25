@@ -13,11 +13,11 @@ NGS structural variant (SV) callers
 
 * [Wham](https://github.com/zeeev/wham) (C++)
 
-* [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipelines](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wrapping Manta, Lumpy and Delly 
-
-* [GATK4](https://github.com/broadinstitute/gatk) (Java)
+* [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wrapping Manta, Lumpy and Delly 
 
 * [MetaSV](https://github.com/bioinform/metasv)
+
+* [GATK4](https://github.com/broadinstitute/gatk) (Java)
 
 
 Benchmarks/simulation tools
