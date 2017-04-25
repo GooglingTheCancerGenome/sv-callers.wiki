@@ -13,9 +13,9 @@ NGS structural variant (SV) callers
 
 * [Wham](https://github.com/zeeev/wham) (C++)
 
-* [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipelines](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling)
+* [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipelines](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python)
 
-* [GATK4](https://github.com/broadinstitute/gatk)
+* [GATK4](https://github.com/broadinstitute/gatk) (Java)
 
 
 Benchmark/simulation tools
