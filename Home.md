@@ -1,8 +1,6 @@
 NGS structural variant (SV) callers
 -----------------------------------
 
-* [Illumina Analysis Pipeline](https://github.com/UMCUGenetics/IAP) (Perl)
-
 * [Manta](https://github.com/Illumina/manta/blob/master/docs/userGuide/README.md) (C++/Python)
 
 * [Delly](https://github.com/dellytools/delly) (C++)
@@ -14,6 +12,8 @@ NGS structural variant (SV) callers
 * [Wham](https://github.com/zeeev/wham) (C++)
 
 * [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wrapping Manta, Lumpy and Delly 
+
+* [Illumina Analysis Pipeline](https://github.com/UMCUGenetics/IAP) (Perl) incl. Manta and Delly
 
 * [MetaSV](https://github.com/bioinform/metasv)
 
