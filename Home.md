@@ -25,6 +25,8 @@ Benchmarks/simulation tools
 
 * [bamsurgeon](https://github.com/adamewing/bamsurgeon)
 
+* [SURVIVOR](https://github.com/fritzsedlazeck/SURVIVOR)
+
 * http://bcb.io/2015/03/05/cancerval/
 
 * [ICGC-TCGA DREAM Mutation Calling challenge](https://www.synapse.org/#!Synapse:syn312572)
