@@ -20,8 +20,9 @@ NGS structural variant (SV) callers
 * [GATK4](https://github.com/broadinstitute/gatk) (Java)
 
 
-Benchmarks/simulation tools
+Simulation tools/benchmarks
 --------------------------
+* [VarSim](https://github.com/bioinform/varsim)
 
 * [bamsurgeon](https://github.com/adamewing/bamsurgeon)
 
@@ -30,6 +31,8 @@ Benchmarks/simulation tools
 * http://bcb.io/2015/03/05/cancerval/
 
 * [ICGC-TCGA DREAM Mutation Calling challenge](https://www.synapse.org/#!Synapse:syn312572)
+
+* [HuRef Variant Gold Set](https://science.bina.com/science/huref-variant-gold-set)
 
 
 Alignment/variant call formats
