@@ -1,7 +1,7 @@
 NGS structural variant (SV) callers
 -----------------------------------
 
-* [Manta](https://github.com/Illumina/manta/blob/master/docs/userGuide/README.md) (C++/Python)
+* [Manta](https://github.com/Illumina/manta) (C++/Python)
 
 * [DELLY](https://github.com/dellytools/delly) (C++)
 
