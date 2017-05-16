@@ -1,9 +1,9 @@
 |Name|Implementation|Parallelism|I/O formats (version)|
 |----|--------------|-----------|---|
-|Manta|C++/Python|course-grained ([pyFlow](https://github.com/Illumina/pyflow) with SGE)|-|
-|DELLY|C++|multi-threading (OpenMP)|-|
+|Manta|C++/Python|[pyFlow](https://github.com/Illumina/pyflow) with SGE|
+|DELLY|C++|threads (OpenMP)|-|
 |LUMPY|C++|-|-|
-|GRIDSS|Java|multi-threading|-|
+|GRIDSS|Java|threads|-|
 
 ### References
 https://computing.llnl.gov/tutorials/parallel_comp/
