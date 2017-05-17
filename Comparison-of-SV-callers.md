@@ -5,7 +5,8 @@
 |LUMPY|C++|-|-|
 |GRIDSS|Java/Python|SIMD, threads|-|
 
-N.B.: Installed via bioconda.
+Note: Tools installed via bioconda.
+
 ### References
 https://computing.llnl.gov/tutorials/parallel_comp/
 
