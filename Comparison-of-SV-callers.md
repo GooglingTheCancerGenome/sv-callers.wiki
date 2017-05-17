@@ -3,7 +3,7 @@
 |Manta|C++/Python|uses [pyFlow](https://github.com/Illumina/pyflow) with SGE|
 |DELLY|C++|threads (OpenMP)|-|
 |LUMPY|C++|-|-|
-|GRIDSS|Java/Python|threads|-|
+|GRIDSS|Java/Python|SIMD, threads|-|
 
 N.B.: Installed via bioconda.
 ### References
