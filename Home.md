@@ -34,6 +34,7 @@ Simulation tools/benchmarks
 
 * [HuRef Variant Gold Set](https://science.bina.com/science/huref-variant-gold-set)
 
+* [GIAB](https://www.nist.gov/programs-projects/genome-bottle)
 
 Alignment/variant call formats
 ------------------------------
