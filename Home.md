@@ -39,3 +39,7 @@ Alignment/variant call formats
 ------------------------------
 
 * http://samtools.github.io/hts-specs/
+
+Other tools
+-----------
+[NCBI Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/)
