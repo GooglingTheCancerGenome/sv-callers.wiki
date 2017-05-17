@@ -1,13 +1,13 @@
 NGS structural variant (SV) callers
 -----------------------------------
 
-* [Manta](https://github.com/Illumina/manta)
+* [Manta](https://github.com/Illumina/manta) (C++/Python)
 
-* [DELLY](https://github.com/dellytools/delly)
+* [DELLY](https://github.com/dellytools/delly) (C++)
 
-* [LUMPY](https://github.com/arq5x/lumpy-sv)
+* [LUMPY](https://github.com/arq5x/lumpy-sv) (C++)
 
-* [GRIDSS](https://github.com/PapenfussLab/gridss)
+* [GRIDSS](https://github.com/PapenfussLab/gridss) (Java/Python)
 
 * [Wham](https://github.com/zeeev/wham)
 
