@@ -3,8 +3,9 @@
 |Manta|C++/Python|uses [pyFlow](https://github.com/Illumina/pyflow) with SGE|
 |DELLY|C++|threads (OpenMP)|-|
 |LUMPY|C++|-|-|
-|GRIDSS|Java|threads|-|
+|GRIDSS|Java/Python|threads|-|
 
+N.B.: Installed via bioconda.
 ### References
 https://computing.llnl.gov/tutorials/parallel_comp/
 
