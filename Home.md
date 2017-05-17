@@ -40,6 +40,8 @@ Alignment/variant call formats
 
 * http://samtools.github.io/hts-specs/
 
-Other tools
------------
+Other useful tools
+------------------
 [NCBI Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/)
+[Samtools](http://www.htslib.org/)
+[Sambamba](https://github.com/lomereiter/sambamba)
