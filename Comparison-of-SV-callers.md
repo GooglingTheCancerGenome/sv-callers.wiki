@@ -1,6 +1,6 @@
 |Name|Implementation|Parallelism|I/O formats (version)|
 |----|--------------|-----------|---|
-|Manta|C++/Python|uses [pyFlow](https://github.com/Illumina/pyflow) with SGE|
+|Manta|C++/Python|SIMD, [pyFlow](https://github.com/Illumina/pyflow) with SGE|
 |DELLY|C++|threads (OpenMP)|-|
 |LUMPY|C++|-|-|
 |GRIDSS|Java/Python|SIMD, threads|-|
