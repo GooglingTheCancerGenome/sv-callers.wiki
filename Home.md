@@ -1,15 +1,15 @@
 NGS structural variant (SV) callers
 -----------------------------------
 
-* [Manta](https://github.com/Illumina/manta) (C++/Python)
+* [Manta](https://github.com/Illumina/manta)
 
-* [DELLY](https://github.com/dellytools/delly) (C++)
+* [DELLY](https://github.com/dellytools/delly)
 
-* [LUMPY](https://github.com/arq5x/lumpy-sv) (C++)
+* [LUMPY](https://github.com/arq5x/lumpy-sv)
 
-* [GRIDSS](https://github.com/PapenfussLab/gridss) (Java)
+* [GRIDSS](https://github.com/PapenfussLab/gridss)
 
-* [Wham](https://github.com/zeeev/wham) (C++)
+* [Wham](https://github.com/zeeev/wham)
 
 * [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wraps Manta, Lumpy and Delly 
 
