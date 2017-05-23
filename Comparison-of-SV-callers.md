@@ -13,3 +13,5 @@ https://computing.llnl.gov/tutorials/parallel_comp/
 https://hpc.nih.gov/apps/#ngs
 
 https://computing.llnl.gov/tutorials/parallel_comp/
+
+[Intel's ThreadChecker](https://software.intel.com/en-us/articles/intel-thread-checker-documentation/)
