@@ -1,7 +1,11 @@
+### Manta
 
+### Delly
 
+### Lumpy
 
-### Install the tools into newly created `sv-callers` environment.
+### GRIDSS
+
 ```
 conda create --name sv-callers
 source activate sv-callers
