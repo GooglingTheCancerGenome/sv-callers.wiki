@@ -5,8 +5,13 @@
 
 ### Manta-1.1.0
 
-First creates config file and then  
-Python script slightly modified from Mark.  
+MaxVmem:  GB
+Wallclock: 1.5 hrs
+CPU time: 10 hrs
+Total data output: 1 GB
+
+First creates config file and then execute runWorkflow.py 
+Python script slightly modified from Mark.  Used 8 threads.
 ```
 cmd = manta+" --normalBam "+normal+" --tumorBam "+tumor+" --referenceFasta "+genome+" --runDir path+"\n\n"
 cmd += path+"/"+n+"_"+t+"/runWorkflow.py -m local -j 8\n"
@@ -18,7 +23,7 @@ Accepts sorted and indexed bam file for every sample and the reference genome to
 
 Python script slightly modified from Mark.  
 
-`chrs = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','X','Y','MT']`
+`chrs =['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22', 'X','Y','MT']`
 
 `svtypes = [ "DEL", "INS", "INV", "DUP", "BND" ]`
 
@@ -54,7 +59,7 @@ for m in `ls *.pre.bcf`; do n=${m/\.pre\.bcf/_pre_bcf\.vcf}; bcftools view $m > 
 vcf-concat *.vcf > ALL_SVs.vcf
 ```
 
-### Lumpy
+### Lumpy-0.2.13
 
 ```
 Courtesy of Robert.
