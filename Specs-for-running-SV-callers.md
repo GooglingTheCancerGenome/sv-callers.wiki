@@ -1,13 +1,51 @@
-**Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample.
+**Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample. VCF files output by the different callers all vary somewhat and require filtering on the calls that passed and had acceptable quality.
+
+-- IN progress -- 
+
 
 ### Manta-1.1.0
 
-### Delly
+First creates config file and then  
+Python script slightly modified from Mark.  
+```
+cmd = manta+" --normalBam "+normal+" --tumorBam "+tumor+" --referenceFasta "+genome+" --runDir path+"\n\n"
+cmd += path+"/"+n+"_"+t+"/runWorkflow.py -m local -j 8\n"
+```
 
-Accepts sorted and indexed bam file for every sample and the reference genome to identify split-reads.  Uncertain if supports CRAM. Delly performance improves (as found by Mark) when an exclusion list `.excl` is used which makes use of the `-x` flag to exclude all chromosomes except the ones that want to look at. Thus, exclude a single chromosome per each of the INS,DUP,INV,DEL Svs and two chromosomes unique pairwise for BND (translocations): so 25 chr (22 + X + Y + M) x 4 (INS,DUP,INV,DEL) + (25*24/2) (BND) = 100 + 300 = 400 scripts.   
-Also need TSV file (tab separated values) to designate which are tumour and normal samples.  
-Used 8 threads.  
+### Delly-0.7.7
 
+Accepts sorted and indexed bam file for every sample and the reference genome to identify split-reads.  Uncertain if supports CRAM. Delly performance improves (as found by Mark) when an exclusion list `.excl` is used which makes use of the `-x` flag to exclude all chromosomes except the ones that want to look at. Thus, exclude a single chromosome per each of the INS,DUP,INV,DEL SVs and two chromosomes unique pairwise for BND (translocations). Hence, for the whole human genome, including sex chromosomes X,Y and the Mitochondrial DNA, have 25 (22 + X + Y + MT) x 4 (INS,DUP,INV,DEL) + (25*24/2) (BND) = 100 + 300 = 400 scripts generated. Also need a `.tsv` file (tab separated values) with two rows and two columns to designate which samples are the tumour and which are the normal for each of these runs. Outputs are 400 `.bcf` files which first need to be converted to `.vcf` format and then concatenated together. Possible to run tumour-normal analysis with a call-filter step or with a double call-filter repeat step as described under [Somatic SV calling](https://github.com/dellytools/delly#somatic-sv-calling).  Used 8 threads.
+
+Python script slightly modified from Mark.  
+
+`chrs = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','X','Y','MT']`
+
+`svtypes = [ "DEL", "INS", "INV", "DUP", "BND" ]`
+
+**Example from Delly github:**  
+
+`delly call -t DEL -x hg19.excl -o t1.bcf -g hg19.fa tumor1.bam control1.bam`  
+
+`delly filter -t DEL -f somatic -o t1.pre.bcf -s samples.tsv t1.bcf`
+
+**Call step:**
+```
+MaxVmem: 375 MB
+Wallclock: 1 hr
+CPU time: 8 hrs
+```
+
+**Filter step:**
+```
+MaxVmem: 4 MB
+Wallclock: 1 s
+CPU time: 4 s
+```
+Total data output: 24 MB  
+
+
+
+Converting and concatenating:
 
 ```
 module load vcfbcf/bcftools
@@ -17,6 +55,72 @@ vcf-concat *.vcf > ALL_SVs.vcf
 ```
 
 ### Lumpy
+
+```
+Courtesy of Robert.
+
+#!/bin/bash
+
+module load python
+
+# run lumpy
+
+mkdir -p Lumpy/somatic_SVs
+
+run_dir=$PWD
+
+tumor_bam=(*_T.bam) #(*/mapping/*T_dedup.realigned.bam)
+echo "$tumor_bam"
+tumor_bam=${tumor_bam[0]}
+echo "$tumor_bam"
+ref_bam=(*_B.bam) #(*/mapping/*R_dedup.realigned.bam)
+echo "$ref_bam"
+ref_bam=${ref_bam[0]}
+echo "$ref_bam"
+
+tumor_bam_name="${tumor_bam}" #"${tumor_bam#*/mapping/}"
+echo "$tumor_bam_name"
+ref_bam_name="${ref_bam}" #"${ref_bam#*/mapping/}"
+echo "$ref_bam_name"
+sample="${tumor_bam_name%%_*}"
+
+echo "$sample"
+
+mkdir $run_dir/Lumpy/somatic_SVs/$sample
+cd $run_dir/Lumpy/somatic_SVs/$sample
+
+# Step 1: Extract discordant pairs and split reads
+echo "Processing $tumor_bam"
+tumor_discordants_bam=${tumor_bam_name/\.bam/\.discordants\.bam}
+/hpc/local/CentOS7/cog_bioinf/samtools-1.3/samtools view -b -F 1294 $run_dir/$tumor_bam > $tumor_discordants_bam
+
+tumor_splitters_bam=${tumor_bam_name/\.bam/\.splitters\.bam}
+/hpc/local/CentOS7/cog_bioinf/samtools-1.3/samtools view -h $run_dir/$tumor_bam \
+| /hpc/local/CentOS7/cog_bioinf/lumpy-sv_v0.2.13/scripts/extractSplitReads_BwaMem -i stdin \
+| /hpc/local/CentOS7/cog_bioinf/samtools-1.3/samtools view -Sb - > $tumor_splitters_bam
+
+/hpc/local/CentOS7/cog_bioinf/sambamba_v0.6.0/sambamba index -t 2 $tumor_splitters_bam
+
+# Step 1: Extract discordant pairs and split reads
+echo "Processing $ref_bam"
+ref_discordants_bam=${ref_bam_name/\.bam/\.discordants\.bam}
+/hpc/local/CentOS7/cog_bioinf/samtools-1.3/samtools view -b -F 1294 $run_dir/$ref_bam > $ref_discordants_bam
+
+ref_splitters_bam=${ref_bam_name/\.bam/\.splitters\.bam}
+/hpc/local/CentOS7/cog_bioinf/samtools-1.3/samtools view -h $run_dir/$ref_bam \
+| /hpc/local/CentOS7/cog_bioinf/lumpy-sv_v0.2.13/scripts/extractSplitReads_BwaMem -i stdin \
+| /hpc/local/CentOS7/cog_bioinf/samtools-1.3/samtools view -Sb - > $ref_splitters_bam
+
+/hpc/local/CentOS7/cog_bioinf/sambamba_v0.6.0/sambamba index -t 2 $ref_splitters_bam
+
+# Step 2: Run lumpy
+/hpc/local/CentOS7/cog_bioinf/lumpy-sv_v0.2.13/bin/lumpyexpress \
+-K /hpc/local/CentOS7/cog_bioinf/lumpy-sv_v0.2.13/bin/lumpyexpress.config \
+-B $run_dir/$tumor_bam,$run_dir/$ref_bam \
+-S $tumor_splitters_bam,$ref_splitters_bam \
+-D $tumor_discordants_bam,$ref_discordants_bam \
+-o lumpy_$sample.vcf \
+```
 
 ### GRIDSS-1.4.0
 
@@ -101,7 +205,7 @@ java -ea -Xmx31g \
 	-Dsamjdk.use_async_io_write_tribble=true \
   	-Dsamjdk.compression_level=1 \	
 	-cp $GRIDSS_JAR gridss.CallVariants \		
-	TMP_DIR=/hpc/tmp \
+	TMP_DIR=/PATH/TO/TEMPORARY/DIRECTORY \
 	WORKER_THREADS=12 \			
 	WORKING_DIR="$work_dir" \
 	REFERENCE_SEQUENCE="$REFERENCE" \
