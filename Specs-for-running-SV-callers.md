@@ -1,8 +1,12 @@
 **Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample.
 
-### Manta
+### Manta-1.1.0
 
 ### Delly
+
+Accepts sorted and indexed bam file for every sample and the reference genome to identify split-reads.  Uncertain if supports CRAM. Delly performance improves (as found by Mark) when an exclusion list `.excl` is used which makes use of the `-x` flag to exclude all chromosomes except the ones that want to look at. Thus, exclude a single chromosome per each of the INS,DUP,INV,DEL Svs and two chromosomes unique pairwise for BND (translocations): so 25 chr (22 + X + Y + M) x 4 (INS,DUP,INV,DEL) + (25*24/2) (BND) = 100 + 300 = 400 scripts.   
+Also need TSV file (tab separated values) to designate which are tumour and normal samples.  
+Used 8 threads.  
 
 
 ```
@@ -14,7 +18,7 @@ vcf-concat *.vcf > ALL_SVs.vcf
 
 ### Lumpy
 
-### GRIDSS
+### GRIDSS-1.4.0
 
 Accepts coordinate sorted SAM/BAM/CRAM files.  
 Uses htsjdk as a SAM/BAM/CRAM/VCF parsing library.   
