@@ -4,15 +4,23 @@
 
 ### Delly
 
+
+```
+module load vcfbcf/bcftools
+module load vcfbcf/vcftools 
+for m in `ls *.pre.bcf`; do n=${m/\.pre\.bcf/_pre_bcf\.vcf}; bcftools view $m > $n; done
+vcf-concat *.vcf > ALL_SVs.vcf
+```
+
 ### Lumpy
 
 ### GRIDSS
 
-Coordinate sorted SAM/BAM/CRAM files
-Uses htsjdk as a SAM/BAM/CRAM/VCF parsing library. 
-Version 1.3.4 and version 1.4 tested on same data set.
-Following dependencies: Java, R, BWA, (Bedtools I think optional).
-Used 12 Threads. 
+Accepts coordinate sorted SAM/BAM/CRAM files.  
+Uses htsjdk as a SAM/BAM/CRAM/VCF parsing library.   
+Version 1.3.4 and version 1.4 tested on same data set.  
+Following dependencies: Java, R, BWA, (Bedtools I think optional).  
+Used 12 Threads on the HPC. 
 
 ```
 1.3.4: 
@@ -33,13 +41,14 @@ Do not specify between 32-48 GB for memory. Use 50 GB.
 Specify wall-clock time of 14 hours.
 
 ```
-"""Basic example taken from https://github.com/PapenfussLab/gridss/blob/master/example/somatic.sh"""
 
+This script is a slightly modified version of the somatic.sh from    
+https://github.com/PapenfussLab/gridss/blob/master/example/somatic.sh
 
 work_dir=/PATH/TO/WORKING/DIRECTORY
 
 NORMAL=/PATH/TO/NORMAL/SAMPLE
-TUMOUR=/PATH/TO/TUMOR/SAMPLE
+TUMOUR=/PATH/TO/TUMOUR/SAMPLE
 REFERENCE=/PATH/TO/REFERENCE/GENOME
 
 OUTPUT=PATH/TO/NAME/FOR/EXAMPLE/GRIDSS_somatic.sv.vcf
@@ -98,8 +107,3 @@ java -ea -Xmx31g \
 	ASSEMBLY="$ASSEMBLY" \
 	2>&1 | tee -a gridss.$HOSTNAME.$$.log
 ```
-
-* manta (1.1.0-py27_0)
-* delly (0.7.7-boost1.61_1)
-* lumpy-sv (0.2.12-py27_3)
-* gridss (1.3.4-py27_0)
