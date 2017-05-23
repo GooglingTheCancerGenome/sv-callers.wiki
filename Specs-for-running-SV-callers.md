@@ -11,13 +11,14 @@ Uses htsjdk as a SAM/BAM/CRAM/VCF parsing library.
 Version 1.3.4 and version 1.4 tested on same data set (and data exactly the same?)
 Following dependencies: Java, R, BWA, (Bedtools)
 Used 12 Threads. 
-
+```
 1.3.4: 
 MaxVmem: 38 GB
 Wallclock: 20 hrs
 CPU time: 148 hrs
 Total data output: 1 GB
- 
+```
+
 1.4.0:
 MaxVmem: 27 GB
 Wallclock: 11 hrs
