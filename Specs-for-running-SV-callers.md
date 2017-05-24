@@ -1,17 +1,21 @@
-**Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample. VCF files output by the different callers all vary somewhat and require filtering on the calls that passed and had acceptable quality.
-
--- IN progress -- 
-
+**Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample. VCF files output by the different callers all vary somewhat and require filtering on the calls that passed and that had acceptable quality. MaxVmem, Wallclock, CPU time, and total data output are based on looking at one or two runs of each caller. These are approximate values and should be exceeded to err on the safe side. 
 
 ### Manta-1.1.0
 
-MaxVmem:  GB
+Supports CRAM.
+
+```
+MaxVmem: 2 GB
 Wallclock: 1.5 hrs
 CPU time: 10 hrs
-Total data output: 1 GB
+```
+
+Total data output: 16 MB in `.vcf.gz` format.  
+To unzip: `for m in 'ls *.vcf.gz'; do gunzip $m; done`
 
 First creates config file and then execute runWorkflow.py 
-Python script slightly modified from Mark.  Used 8 threads.
+Python script slightly modified from Mark.  
+Used 8 threads.
 ```
 cmd = manta+" --normalBam "+normal+" --tumorBam "+tumor+" --referenceFasta "+genome+" --runDir path+"\n\n"
 cmd += path+"/"+n+"_"+t+"/runWorkflow.py -m local -j 8\n"
@@ -19,11 +23,12 @@ cmd += path+"/"+n+"_"+t+"/runWorkflow.py -m local -j 8\n"
 
 ### Delly-0.7.7
 
-Accepts sorted and indexed bam file for every sample and the reference genome to identify split-reads.  Uncertain if supports CRAM. Delly performance improves (as found by Mark) when an exclusion list `.excl` is used which makes use of the `-x` flag to exclude all chromosomes except the ones that want to look at. Thus, exclude a single chromosome per each of the INS,DUP,INV,DEL SVs and two chromosomes unique pairwise for BND (translocations). Hence, for the whole human genome, including sex chromosomes X,Y and the Mitochondrial DNA, have 25 (22 + X + Y + MT) x 4 (INS,DUP,INV,DEL) + (25*24/2) (BND) = 100 + 300 = 400 scripts generated. Also need a `.tsv` file (tab separated values) with two rows and two columns to designate which samples are the tumour and which are the normal for each of these runs. Outputs are 400 `.bcf` files which first need to be converted to `.vcf` format and then concatenated together. Possible to run tumour-normal analysis with a call-filter step or with a double call-filter repeat step as described under [Somatic SV calling](https://github.com/dellytools/delly#somatic-sv-calling).  Used 8 threads.
+Accepts sorted and indexed bam file for every sample and the reference genome to identify split-reads.  Probably does not yet support CRAM. Delly performance improves (as found by Mark) when an exclusion list `.excl` is used which makes use of the `-x` flag to exclude all chromosomes except the ones that want to look at. Thus, exclude a single chromosome per each of the INS,DUP,INV,DEL SVs and two chromosomes unique pairwise for BND (translocations). Hence, for the whole human genome, including sex chromosomes X,Y and the Mitochondrial DNA, have 25 (22 + X + Y + MT) x 4 (INS,DUP,INV,DEL) + (25*24/2) (BND) = 100 + 300 = 400 scripts generated. Also need a `.tsv` file (tab separated values) with two rows and two columns to designate which samples are the tumour and which are the normal for each of these runs. Outputs are 400 `.bcf` files which first need to be converted to `.vcf` format and then concatenated together. Possible to run tumour-normal analysis with a call-filter step or with a double call-filter repeat step as described under [Somatic SV calling](https://github.com/dellytools/delly#somatic-sv-calling).  
+Used 8 threads.
 
 Python script slightly modified from Mark.  
 
-`chrs =['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22', 'X','Y','MT']`
+`chrs =['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','X','Y','MT']`
 
 `svtypes = [ "DEL", "INS", "INV", "DUP", "BND" ]`
 
@@ -48,8 +53,6 @@ CPU time: 4 s
 ```
 Total data output: 24 MB  
 
-
-
 Converting and concatenating:
 
 ```
@@ -60,6 +63,16 @@ vcf-concat *.vcf > ALL_SVs.vcf
 ```
 
 ### Lumpy-0.2.13
+
+Does not suppot CRAM.
+
+```
+MaxVmem: 6 GB
+Wallclock: 8 hrs
+CPU time: 10.5 hrs
+```
+Total data output: 5 GB.
+Used 1 thread. Appears that Lumpy does not support multi-threading.
 
 ```
 Courtesy of Robert.
@@ -133,7 +146,7 @@ Accepts coordinate sorted SAM/BAM/CRAM files.
 Uses htsjdk as a SAM/BAM/CRAM/VCF parsing library.   
 Version 1.3.4 and version 1.4 tested on same data set.  
 Following dependencies: Java, R, BWA, (Bedtools I think optional).  
-Used 12 Threads on the HPC. 
+Used 12 threads. 
 
 ```
 1.3.4: 
