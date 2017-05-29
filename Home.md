@@ -32,6 +32,8 @@ Simulation tools/benchmarks
 
 * [SURVIVOR](https://github.com/fritzsedlazeck/SURVIVOR)
 
+* [wgsim](https://github.com/lh3/wgsim)
+
 * http://bcb.io/2015/03/05/cancerval/
 
 * [ICGC-TCGA DREAM Mutation Calling challenge](https://www.synapse.org/#!Synapse:syn312572)
