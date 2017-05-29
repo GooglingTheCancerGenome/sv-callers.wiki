@@ -1,6 +1,6 @@
 **Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample. VCF files output by the different callers all vary somewhat and require filtering on the calls that passed and that had acceptable quality. MaxVmem, Wallclock, CPU time, and total data output are based on looking at one or two runs of each caller. These are approximate values and should be exceeded to err on the safe side. 
 
-**Input file(s):** abspath?
+**Input file(s):** _path_, _size_?
 
 ### Manta-1.1.0
 
