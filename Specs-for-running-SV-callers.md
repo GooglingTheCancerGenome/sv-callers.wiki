@@ -165,7 +165,7 @@ CPU time: 76 hrs
 Total data output: 1 GB
 ```
 
-Do not specify between 32-48 GB for memory. Use 50 GB.
+Do not specify between 32-48 GB for memory. Use 50 GB (AK: _qsub -l h_vmem=? or java -Xmx?_).
 Specify wall-clock time of 14 hours.
 
 ```
