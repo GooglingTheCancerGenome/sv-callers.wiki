@@ -145,7 +145,7 @@ ref_splitters_bam=${ref_bam_name/\.bam/\.splitters\.bam}
 ### GRIDSS-1.4.0
 
 Accepts coordinate sorted SAM/BAM/CRAM files.  
-Uses htsjdk as a SAM/BAM/CRAM/VCF parsing library.   
+Uses [htsjdk](https://github.com/samtools/htsjdk) as a SAM/BAM/CRAM/VCF parsing library.   
 Version 1.3.4 and version 1.4 tested on same data set.  
 Following dependencies: Java, R, BWA, (Bedtools I think optional).  
 Used 12 threads. 
