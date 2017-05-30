@@ -1,11 +1,13 @@
-### Install [conda](https://conda.io/docs/install/quick.html) on Linux
+## Install SV callers
+
+* install [conda](https://conda.io/docs/install/quick.html) on Linux
 ```
 wget https://repo.continuum.io/miniconda/Miniconda2-latest-Linux-x86_64.sh
 bash Miniconda2-latest-Linux-x86_64.sh
 conda upgrade conda
 ```
 
-### Set up [bioconda](https://bioconda.github.io) channels
+* set up [bioconda](https://bioconda.github.io) channels
 ```
 conda config --add channels conda-forge
 conda config --add channels defaults
@@ -13,13 +15,14 @@ conda config --add channels r
 conda config --add channels bioconda
 ```
 
-### Install the tools into newly created `sv-callers` environment.
+* install the tools into newly created `sv-callers` environment
 ```
 conda create --name sv-callers
 source activate sv-callers
 conda install manta delly lumpy-sv gridss
 ```
-### Test environment
+## Test runs
+
 **Hardware**: HPC infrastructure at UMC
 
 **Software (version)**:
@@ -35,12 +38,13 @@ conda install manta delly lumpy-sv gridss
 * post-processed files (using `samtools` & `seqretsplit` [EMBOSS]; incl. indexed files `.bai` and `.fai`)
    * chr.21 used only: `chr21_hdr.bam`, `21.fasta`
 
-**Manta**
+**Run Manta**
 
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
+source activate sv-callers
 configManta.py --bam=$DATA_DIR/chr21_hdr.bam --reference=$DATA_DIR/21.fasta --runDir=. # or --tumorBam?
-echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta
+echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta # use a single thread/job
 watch --interval 10 qstat # monitor job status every 10s
 ```
 Note: Program execution failed. Log files generated: `workflow.error.log.txt` (see below), `workflow.exitcode.txt` (1), `workflow.warning.log.txt` (empty)
