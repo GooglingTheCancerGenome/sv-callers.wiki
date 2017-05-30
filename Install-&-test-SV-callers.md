@@ -19,8 +19,26 @@ conda create --name sv-callers
 source activate sv-callers
 conda install manta delly lumpy-sv gridss
 ```
+### Test environment
+**Hardware**: HPC infrastructure at UMC
 
-* manta (1.1.0-py27_0)
-* delly (0.7.7-boost1.61_1)
-* lumpy-sv (0.2.12-py27_3)
-* gridss (1.3.4-py27_0)
+**Software (version)**:
+* manta (1.1.0)
+* delly (0.7.7)
+* lumpy-sv (0.2.12)
+* gridss (1.3.4)
+
+**Data set**:
+* prostate cancer Illumina data
+* path: `/hpc/cog_bioinf/ridder/users/akuzniar`
+* original files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
+* post-processed files (using `samtools` & `seqretsplit` [EMBOSS]; incl. indexed files `.bai` and `.fai`)
+   * chr.21 used only: `chr21_hdr.bam`, `21.fasta`
+
+**Manta**
+
+```
+configManta.py --bam=chr21_hdr.bam --reference=21.fasta --runDir=. # or --tumorBam?
+runWorkflow.py -m local -j 1 # run locally using a single thread
+```
+
