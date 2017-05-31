@@ -43,7 +43,7 @@ conda install manta delly lumpy-sv gridss
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 source activate sv-callers
-configManta.py --bam=$DATA_DIR/chr21_hdr.bam --reference=$DATA_DIR/21.fasta --runDir=. # or --tumorBam?
+configManta.py --tumorBam=$DATA_DIR/chr21_hdr.bam --reference=$DATA_DIR/21.fasta --runDir=. # or --bam?
 echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta # use a single thread/job
 watch --interval 10 qstat # monitor job status every 10s
 ```
