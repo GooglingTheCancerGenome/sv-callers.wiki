@@ -8,6 +8,8 @@
 Note: Tools installed via bioconda.
 
 ### References
+[CMake vs. Make](https://prateekvjoshi.com/2014/02/01/cmake-vs-make/)
+
 https://computing.llnl.gov/tutorials/parallel_comp/
 
 https://hpc.nih.gov/apps/#ngs
