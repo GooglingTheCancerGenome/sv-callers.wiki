@@ -54,3 +54,22 @@ Note: Program execution failed ([#85](https://github.com/Illumina/manta/issues/8
 ...
 [2017-05-30T15:17:50.795652] [n0063.compute.hpc] [44980_1] [WorkflowRunner] [ERROR] [2017-05-30T15:17:44.785147] [n0063.compute.hpc] [44980_1] [getAlignmentStats_generateStats_000] compiler:	g++-4.9.3
 ```
+
+DEBUG: Show some stats using `samtools flagstat chr21_hdr.bam`
+
+```
+[bam_flagstat_core] Truncated file? Continue anyway.
+0 + 0 in total (QC-passed reads + QC-failed reads)
+0 + 0 secondary
+0 + 0 supplementary
+0 + 0 duplicates
+0 + 0 mapped (N/A : N/A)
+0 + 0 paired in sequencing
+0 + 0 read1
+0 + 0 read2
+0 + 0 properly paired (N/A : N/A)
+0 + 0 with itself and mate mapped
+0 + 0 singletons (N/A : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```
