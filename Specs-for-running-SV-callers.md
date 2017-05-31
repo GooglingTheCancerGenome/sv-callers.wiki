@@ -16,12 +16,8 @@ Total data output: 16 MB in `.vcf.gz` format.
 To unzip: `for m in 'ls *.vcf.gz'; do gunzip $m; done`
 
 First creates config file and then execute runWorkflow.py 
-Python script slightly modified from Mark.  
+Python [script](https://github.com/GooglingTheCancerGenome/sv-callers/blob/master/scripts/manta_tna_launcher.py) slightly modified from Mark.  
 Used 8 threads.
-```
-cmd = manta+" --normalBam "+normal+" --tumorBam "+tumor+" --referenceFasta "+genome+" --runDir path+"\n\n"
-cmd += path+"/"+n+"_"+t+"/runWorkflow.py -m local -j 8\n"
-```
 
 ### Delly-0.7.7
 
