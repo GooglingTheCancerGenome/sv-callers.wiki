@@ -34,7 +34,7 @@ conda install manta delly lumpy-sv gridss
 **Data set**:
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* original files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
+* original files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta` (Note: try on CRAM)
 * post-processed files (using `samtools` & `seqretsplit` [EMBOSS]; incl. indexed files `.bai` and `.fai`)
    * chr.21 used only: `chr21_hdr.bam`, `21.fasta`
 
