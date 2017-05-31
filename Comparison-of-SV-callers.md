@@ -5,9 +5,9 @@
 |LUMPY|C++|-|BAM / VCF|
 |GRIDSS|Java/Python|SIMD, threads|BAM,CRAM / VCF|
 
-Note: Tools installed via bioconda.
 
-### References
+### Some useful links:
+
 [CMake vs. Make](https://prateekvjoshi.com/2014/02/01/cmake-vs-make/)
 
 https://computing.llnl.gov/tutorials/parallel_comp/
