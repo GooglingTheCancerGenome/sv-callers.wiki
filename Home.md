@@ -53,4 +53,6 @@ Other useful tools
 
 * [Samtools](http://www.htslib.org/)
 
+* [Bamtools](https://github.com/pezmaster31/bamtools)
+
 * [Sambamba](https://github.com/lomereiter/sambamba)
