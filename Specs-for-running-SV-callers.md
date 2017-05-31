@@ -235,3 +235,5 @@ java -ea -Xmx31g \
 	ASSEMBLY="$ASSEMBLY" \
 	2>&1 | tee -a gridss.$HOSTNAME.$$.log
 ```
+
+Note: Sometimes GRIDSS crashes (attach error message)
