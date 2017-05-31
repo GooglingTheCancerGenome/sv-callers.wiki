@@ -47,7 +47,7 @@ configManta.py --tumorBam=$DATA_DIR/chr21_hdr.bam --reference=$DATA_DIR/21.fasta
 echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta # use a single thread/job
 watch --interval 10 qstat # monitor job status every 10s
 ```
-Note: Program execution failed. Log files generated: `workflow.error.log.txt` (see below), `workflow.exitcode.txt` (1), `workflow.warning.log.txt` (empty)
+Note: Program execution failed ([#85](https://github.com/Illumina/manta/issues/85)). Log files generated: `workflow.error.log.txt` (see below), `workflow.exitcode.txt` (1), `workflow.warning.log.txt` (empty)
 
 ```
 [2017-05-30T15:17:44.824054] [n0063.compute.hpc] [44980_1] [TaskManager] [ERROR] Failed to complete command task: 'getAlignmentStats_generateStats_000' launched from master workflow, error code: 1, command: '/home/cog/akuzniar/miniconda2/envs/sv-callers/share/manta-1.1.0-0/libexec/GetAlignmentStats --output-file /home/cog/akuzniar/scripts/manta/workspace/alignmentStats.xml.tmpdir/alignmentStats.xml.000.xml --align-file /hpc/cog_bioinf/ridder/users/akuzniar/chr21_hdr.bam'
