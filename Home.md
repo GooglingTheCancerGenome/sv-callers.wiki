@@ -56,3 +56,8 @@ Other useful tools
 * [Bamtools](https://github.com/pezmaster31/bamtools)
 
 * [Sambamba](https://github.com/lomereiter/sambamba)
+
+Formats / Parsers
+------------------
+* [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
+* [PyVCF](https://pyvcf.readthedocs.io/en/latest/)
