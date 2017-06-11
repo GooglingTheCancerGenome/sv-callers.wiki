@@ -61,3 +61,4 @@ Formats / Parsers
 ------------------
 * [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
 * [PyVCF](https://pyvcf.readthedocs.io/en/latest/)
+* [Roel Janssen genomics-data-parser](https://github.com/UMCUGenetics/genomics-data-parser)
