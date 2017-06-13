@@ -53,7 +53,7 @@ Note: Do not use the `reheader` option with `samtools` as the generated BAM file
 
 TODO: Test with `sambamba` and/or CRAM format.
 
-`sambamba view -o chr21.bam -f bam -t 16 VCAP_dedup.realigned.bam 21`
+`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 16 VCAP_dedup.realigned.bam 21`
 
 **Run Manta**
 
