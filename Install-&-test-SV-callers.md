@@ -61,7 +61,7 @@ TODO: Test with `sambamba` and/or CRAM format.
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 source activate sv-callers
-configManta.py --tumorBam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/21.fasta --runDir=. # or --bam?
+configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/21.fasta --runDir=.
 echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta # use a single thread/job
 watch --interval 10 qstat # monitor job status every 10s
 ```
