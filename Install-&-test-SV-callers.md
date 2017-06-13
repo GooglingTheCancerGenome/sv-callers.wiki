@@ -47,7 +47,24 @@ or
 
 `sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21`
 
-TODO: Test Manta with CRAM file.
+* check read pair stats
+
+```
+samtools flagstat chr21_pairs.bam
+20672736 + 0 in total (QC-passed reads + QC-failed reads)
+37338 + 0 secondary
+0 + 0 supplementary
+1637676 + 0 duplicates
+20672736 + 0 mapped (100.00% : N/A)
+20635398 + 0 paired in sequencing
+10317699 + 0 read1
+10317699 + 0 read2
+20635398 + 0 properly paired (100.00% : N/A)
+20635398 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```
 
 **Run Manta**
 
@@ -58,3 +75,5 @@ configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/21.fasta --
 echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
+
+TODO: Test manta with CRAM files.
