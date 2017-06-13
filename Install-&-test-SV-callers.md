@@ -36,8 +36,8 @@ conda install manta delly lumpy-sv gridss
 **Data set**:
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* input files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
-* pre-process BAM file by selecting chr.21 only (use samtools or sambamba)
+* input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam`(1.6GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
+* pre-process BAM file by selecting only chr.21
 
 ```
 samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21 # write proper read pairs mapped to chr.21
