@@ -34,16 +34,29 @@ conda install manta delly lumpy-sv gridss
 **Data set**:
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* original files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta` (Note: try on CRAM)
-* post-processed files (using `samtools` & `seqretsplit` [EMBOSS]; incl. indexed files `.bai` and `.fai`)
-   * chr.21 used only: `chr21_hdr.bam`, `21.fasta`
+* original files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta` (TODO: test CRAM)
+* processed files using [samtools](http://www.htslib.org/) and [seqretsplit](http://emboss.sourceforge.net/docs/emboss_tutorial/node2.html#SECTION00212000000000000000) (only chr.21 selected)
+
+```
+samtools view VCAP_dedup.realigned.bam -f 2 -o chr21_pairs.sam 21 # output proper read pairs in (header-less) SAM
+samtools view -H VCAP_dedup.realigned.bam | perl -lne 'print if /\@HD|SN:21|\@PG/' > header.sam # output trimmed header
+cat header.sam chr21_pairs.sam | samtools view -bh -o chr21_pairs.bam - &> /dev/null &
+samtools index chr21_pairs.bam # create index file (.bai)
+```
+
+Note: Do not use the `reheader` option with `samtools` as the generated BAM output does not work with Manta.
+
+```
+seqretsplit -sequence Homo_sapiens.GRCh37.GATK.illumina.fasta # split the genome: one file per chromosome
+samtools faidx 21.fasta # create index file (.fai)
+```
 
 **Run Manta**
 
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 source activate sv-callers
-configManta.py --tumorBam=$DATA_DIR/chr21_hdr.bam --reference=$DATA_DIR/21.fasta --runDir=. # or --bam?
+configManta.py --tumorBam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/21.fasta --runDir=. # or --bam?
 echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta # use a single thread/job
 watch --interval 10 qstat # monitor job status every 10s
 ```
