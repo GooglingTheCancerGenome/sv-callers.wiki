@@ -31,30 +31,23 @@ conda install manta delly lumpy-sv gridss
 * lumpy-sv (0.2.12)
 * gridss (1.3.4)
 * samtools (1.4.1)
+* sambamba (0.6.6)
 
 **Data set**:
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* original input files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
-* processed files using [seqretsplit](http://emboss.sourceforge.net/docs/emboss_tutorial/node2.html#SECTION00212000000000000000) and [samtools](http://www.htslib.org/), N.B. chr.21 selected only
+* input files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
+* pre-process BAM file by selecting chr.21 only (use samtools or sambamba)
 
 ```
-seqretsplit -sequence Homo_sapiens.GRCh37.GATK.illumina.fasta # split the genome: one file per chromosome
-samtools faidx 21.fasta # create index file (.fai)
+samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21 # write proper read pairs mapped to chr.21
+samtools index -@ 8 chr21_pairs.bam # create index file (.bai)
 ```
+or
 
-```
-samtools view VCAP_dedup.realigned.bam -f 2 -o chr21_pairs.sam 21 # write proper read pairs in (header-less) SAM
-samtools view -H VCAP_dedup.realigned.bam | perl -lne 'print if /\@HD|SN:21|\@PG/' > header.sam # output trimmed header
-cat header.sam chr21_pairs.sam | samtools view -bh -o chr21_pairs.bam - &> /dev/null & # write BAM with new header
-samtools index chr21_pairs.bam # create index file (.bai)
-```
+`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21`
 
-Note: Do not use the `reheader` option with `samtools` as the generated BAM file does not work with Manta.
-
-TODO: Test with `sambamba` and/or CRAM format.
-
-`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 16 VCAP_dedup.realigned.bam 21`
+TODO: Test Manta with CRAM file.
 
 **Run Manta**
 
@@ -62,8 +55,6 @@ TODO: Test with `sambamba` and/or CRAM format.
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 source activate sv-callers
 configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/21.fasta --runDir=.
-echo "./runWorkflow.py -m local -j 1" | qsub -cwd -N manta # use a single thread/job
+echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
-```
-Note: Program execution failed ([#85](https://github.com/Illumina/manta/issues/85)). Log files generated: `workflow.error.log.txt` (see below), `workflow.exitcode.txt` (1), `workflow.warning.log.txt` (empty)
 ```
