@@ -34,7 +34,7 @@ conda install manta delly lumpy-sv gridss
 **Data set**:
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* original input files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta` (TODO: test CRAM)
+* original input files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
 * processed files using [samtools](http://www.htslib.org/) and [seqretsplit](http://emboss.sourceforge.net/docs/emboss_tutorial/node2.html#SECTION00212000000000000000) (only chr.21 selected)
 
 ```
@@ -45,6 +45,8 @@ samtools index chr21_pairs.bam # create index file (.bai)
 ```
 
 Note: Do not use the `reheader` option with `samtools` as the generated BAM file does not work with Manta.
+
+TODO: Test with `sambamba` and/or CRAM format.
 
 ```
 seqretsplit -sequence Homo_sapiens.GRCh37.GATK.illumina.fasta # split the genome: one file per chromosome
