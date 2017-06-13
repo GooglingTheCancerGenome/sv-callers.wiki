@@ -44,7 +44,7 @@ cat header.sam chr21_pairs.sam | samtools view -bh -o chr21_pairs.bam - &> /dev/
 samtools index chr21_pairs.bam # create index file (.bai)
 ```
 
-Note: Do not use the `reheader` option with `samtools` as the generated BAM output does not work with Manta.
+Note: Do not use the `reheader` option with `samtools` as the generated BAM file does not work with Manta.
 
 ```
 seqretsplit -sequence Homo_sapiens.GRCh37.GATK.illumina.fasta # split the genome: one file per chromosome
