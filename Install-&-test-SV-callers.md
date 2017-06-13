@@ -72,7 +72,7 @@ samtools flagstat chr21_pairs.bam
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 source activate sv-callers
 configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=.
-echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
+echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=20G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
 
