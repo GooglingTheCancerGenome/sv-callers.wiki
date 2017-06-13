@@ -38,9 +38,9 @@ conda install manta delly lumpy-sv gridss
 * processed files using [samtools](http://www.htslib.org/) and [seqretsplit](http://emboss.sourceforge.net/docs/emboss_tutorial/node2.html#SECTION00212000000000000000) (only chr.21 selected)
 
 ```
-samtools view VCAP_dedup.realigned.bam -f 2 -o chr21_pairs.sam 21 # output proper read pairs in (header-less) SAM
+samtools view VCAP_dedup.realigned.bam -f 2 -o chr21_pairs.sam 21 # write proper read pairs in (header-less) SAM
 samtools view -H VCAP_dedup.realigned.bam | perl -lne 'print if /\@HD|SN:21|\@PG/' > header.sam # output trimmed header
-cat header.sam chr21_pairs.sam | samtools view -bh -o chr21_pairs.bam - &> /dev/null &
+cat header.sam chr21_pairs.sam | samtools view -bh -o chr21_pairs.bam - &> /dev/null & # write BAM with new header
 samtools index chr21_pairs.bam # create index file (.bai)
 ```
 
