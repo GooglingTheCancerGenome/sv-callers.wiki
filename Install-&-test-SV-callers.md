@@ -36,7 +36,7 @@ conda install manta delly lumpy-sv gridss
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
 * original input files: `VCAP_dedup.realigned.bam`, `Homo_sapiens.GRCh37.GATK.illumina.fasta`
-* processed files using [seqretsplit](http://emboss.sourceforge.net/docs/emboss_tutorial/node2.html#SECTION00212000000000000000) (only chr.21 selected) and [samtools](http://www.htslib.org/)
+* processed files using [seqretsplit](http://emboss.sourceforge.net/docs/emboss_tutorial/node2.html#SECTION00212000000000000000) and [samtools](http://www.htslib.org/), N.B. chr.21 selected only
 
 ```
 seqretsplit -sequence Homo_sapiens.GRCh37.GATK.illumina.fasta # split the genome: one file per chromosome
