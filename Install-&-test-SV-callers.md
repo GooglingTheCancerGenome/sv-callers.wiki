@@ -81,6 +81,8 @@ watch --interval 10 qstat # monitor job status every 10s
 
 **Run GRIDSS**
 
+`gridss gridss.CallVariants --help`
+
 
 Check run-time, memory use etc.
 
