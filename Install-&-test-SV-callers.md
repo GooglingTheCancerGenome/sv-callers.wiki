@@ -80,3 +80,5 @@ Check run-time, memory use etc.
 `qacct -j [job_id]`
 
 TODO: Test manta with CRAM files.
+
+`samtools view -C -T $DATA_DIR/Homo_sapiens.GRCh37.GATK.illumina.fasta -@ 8 -o $DATA_DIR/chr21_pairs.cram $DATA_DIR/chr21_pairs.bam`
