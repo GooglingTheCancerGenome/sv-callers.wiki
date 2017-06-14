@@ -36,16 +36,19 @@ conda install manta delly lumpy-sv gridss samtools sambamba
 **Data set**:
 * prostate cancer Illumina data
 * DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam`(1.6GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
-* pre-process BAM file by selecting only chr.21
+* input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
+* process BAM file by selecting only proper read pairs on chr.21 
 
 ```
-samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21 # write proper read pairs mapped to chr.21
+samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21 # write BAM
+samtools view -C -@ 8 -f 2 -C -T Homo_sapiens.GRCh37.GATK.illumina.fasta -o chr21_pairs.cram chr21_pairs.bam # write CRAM
 samtools index -@ 8 chr21_pairs.bam # create index file (.bai)
+samtools index -@ 8 chr21_pairs.cram # create index file (.crai)
 ```
 or
 
-`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21`
+`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21` # or with -f cram
+
 
 * check read pair stats
 
@@ -71,7 +74,7 @@ samtools flagstat chr21_pairs.bam
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 source activate sv-callers
-configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=.
+configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=$DATA_DIR/chr21_pairs.cram
 echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
@@ -79,6 +82,4 @@ Check run-time, memory use etc.
 
 `qacct -j [job_id]`
 
-TODO: Test manta with CRAM files.
-
-`samtools view -C -T $DATA_DIR/Homo_sapiens.GRCh37.GATK.illumina.fasta -@ 8 -o $DATA_DIR/chr21_pairs.cram $DATA_DIR/chr21_pairs.bam`
+`echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8`
