@@ -3,7 +3,7 @@
 |Manta|C++/Python|SIMD, task ([pyFlow](https://github.com/Illumina/pyflow) with SGE)|BAM,CRAM / VCF
 |DELLY|C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
 |LUMPY|C++|-|BAM / VCF|
-|GRIDSS|Java/Python|SIMD, threads|BAM,CRAM / VCF|
+|GRIDSS|Java/Python|SIMD, threads|BAM,CRAM / VCF,BCF|
 
 
 ### Some useful links:
