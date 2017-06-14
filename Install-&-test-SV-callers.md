@@ -78,6 +78,10 @@ configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/Homo_sapien
 echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
+
+**Run GRIDSS**
+
+
 Check run-time, memory use etc.
 
 `qacct -j [job_id]`
