@@ -1,8 +1,8 @@
 **Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample. VCF files output by the different callers all vary somewhat and require filtering on the calls that passed and that had acceptable quality. MaxVmem, Wallclock, CPU time, and total data output are based on looking at one or two runs of each caller. These are approximate values and should be exceeded to err on the safe side. 
 
-**Input files:** ``
+**Input files (BAM):** `/hpc/cog_bioinf/cuppen/processed_data/external/HMFreg0002/`
 
-**Output files:**
+**Output files (VCF):**
 
 base dir: `/hpc/cog_bioinf/ridder/users/cshneider/Breast_Cancer_Pilot_outside_IAP/`
 
