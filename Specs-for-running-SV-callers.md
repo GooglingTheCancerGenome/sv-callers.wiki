@@ -1,6 +1,19 @@
 **Note:** The following descriptions are for calling structural variants on a Tumor-Normal sample with a single Tumor sample. VCF files output by the different callers all vary somewhat and require filtering on the calls that passed and that had acceptable quality. MaxVmem, Wallclock, CPU time, and total data output are based on looking at one or two runs of each caller. These are approximate values and should be exceeded to err on the safe side. 
 
-**Input file(s):** _path_, _size_?
+**Input files:** ``
+
+**Output files:**
+
+base dir: `/hpc/cog_bioinf/ridder/users/cshneider/Breast_Cancer_Pilot_outside_IAP/`
+
+Manta: `Z424_Z424/results/variants/somaticSV.vcf.gz`
+
+Delly: `Delly/Z424_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf` (merged)
+
+Lumpy: `Z424/Lumpy/somatic_SVs/Z424/lumpy_Z424.vcf`
+
+GRIDSS: `GRIDSS_output/Z424_GRIDSS_1pt4_SVs/Z424_GRIDSS_somatic.sv.vcf`
+
 
 ### Manta-1.1.0
 
