@@ -19,7 +19,7 @@ conda config --add channels bioconda
 ```
 conda create --name sv-callers
 source activate sv-callers
-conda install manta delly lumpy-sv gridss
+conda install manta delly lumpy-sv gridss samtools sambamba
 ```
 ## Test runs
 
