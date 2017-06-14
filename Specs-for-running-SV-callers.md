@@ -177,8 +177,15 @@ Total data output: 1 GB
 Do not specify between 32-48 GB for memory. Use 50 GB (AK: _qsub -l h_vmem=50GB).
 Specify wall-clock time of 14 hours.
 
+For running on HPC:
+```
+module load Java/1.8.0_60
+module load aligners/bwa/0.7.13
+module load R/3.3.0
+module load bed/bedtools/2.25.0
 ```
 
+```
 This script is a slightly modified version of the somatic.sh from    
 https://github.com/PapenfussLab/gridss/blob/master/example/somatic.sh
 
