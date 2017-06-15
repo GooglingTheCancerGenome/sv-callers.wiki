@@ -20,6 +20,8 @@ https://info.hpc.sussex.ac.uk/hpc-guide
 
 https://hpc.oit.uci.edu/
 
-[Intel's ThreadChecker](https://software.intel.com/en-us/articles/intel-thread-checker-documentation/)
+[SGE Quick Reference](https://hpc.oit.uci.edu/ge-quick-reference.pdf)
 
 [SGE](http://bioinformatics.mdc-berlin.de/intro2UnixandSGE/sun_grid_engine_for_beginners/README.html)  tutorial for beginners
+
+[Intel's ThreadChecker](https://software.intel.com/en-us/articles/intel-thread-checker-documentation/)
