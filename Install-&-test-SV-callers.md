@@ -39,14 +39,13 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # samtools already inst
 * prostate cancer Illumina data: `/hpc/cog_bioinf/ridder/users/akuzniar`
 * input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB) (N.B. process BAM file by selecting only proper read pairs on chr.21)
 
-**Process BAM**
+**Use BAM or CRAM**
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar && cd $DATA_DIR
 samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21
 samtools index -@ 8 chr21_pairs.bam # create index file (.bai)
 ```
-
-**Process CRAM**
+or
 
 ```
 samtools view -C -@ 8 -f 2 -C -T Homo_sapiens.GRCh37.GATK.illumina.fasta -o chr21_pairs.cram chr21_pairs.bam # 
