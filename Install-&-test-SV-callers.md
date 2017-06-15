@@ -25,7 +25,7 @@ conda install manta delly lumpy-sv gridss sambamba # samtools installed as depen
 
 **Hardware**: HPC infrastructure at UMC
 
-**Software (version)**:
+**Software (version)**
 * manta (1.1.0)
 * delly (0.7.7)
 * lumpy-sv (0.2.12)
@@ -33,24 +33,29 @@ conda install manta delly lumpy-sv gridss sambamba # samtools installed as depen
 * samtools (1.4.1)
 * sambamba (0.6.6)
 
-**Data set**:
-* prostate cancer Illumina data on HPC: `/hpc/cog_bioinf/ridder/users/akuzniar`
+**Data set**
+* prostate cancer Illumina data: `/hpc/cog_bioinf/ridder/users/akuzniar`
 * input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB) (N.B. process BAM file by selecting only proper read pairs on chr.21)
 
+**Process BAM**
 ```
-export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
-cd $DATA_DIR
-samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21 # write BAM
-samtools view -C -@ 8 -f 2 -C -T Homo_sapiens.GRCh37.GATK.illumina.fasta -o chr21_pairs.cram chr21_pairs.bam # write CRAM
+export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar && cd $DATA_DIR
+samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21
 samtools index -@ 8 chr21_pairs.bam # create index file (.bai)
+```
+
+**Process CRAM**
+
+```
+samtools view -C -@ 8 -f 2 -C -T Homo_sapiens.GRCh37.GATK.illumina.fasta -o chr21_pairs.cram chr21_pairs.bam # 
 samtools index -@ 8 chr21_pairs.cram # create index file (.crai)
 ```
-or
+
+Alternatively, use `sambamba` instead of `samtools`.
 
 `sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21` # or with -f cram
 
-
-* check read pair stats
+**Check read pairs statistics**
 
 ```
 samtools flagstat chr21_pairs.bam
