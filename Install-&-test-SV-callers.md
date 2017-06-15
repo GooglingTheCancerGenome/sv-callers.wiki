@@ -15,7 +15,7 @@ conda config --add channels r
 conda config --add channels bioconda
 ```
 
-* install the tools into newly created `sv-callers` environment
+* create & activate a new environment e.g. `sv-callers` and install the tools into it
 ```
 conda create --name sv-callers
 source activate sv-callers
@@ -34,12 +34,12 @@ conda install manta delly lumpy-sv gridss sambamba # samtools installed as depen
 * sambamba (0.6.6)
 
 **Data set**:
-* prostate cancer Illumina data
-* DATA_DIR: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
-* process BAM file by selecting only proper read pairs on chr.21 
+* prostate cancer Illumina data on HPC: `/hpc/cog_bioinf/ridder/users/akuzniar`
+* input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB) (N.B. process BAM file by selecting only proper read pairs on chr.21)
 
 ```
+export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
+cd $DATA_DIR
 samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21 # write BAM
 samtools view -C -@ 8 -f 2 -C -T Homo_sapiens.GRCh37.GATK.illumina.fasta -o chr21_pairs.cram chr21_pairs.bam # write CRAM
 samtools index -@ 8 chr21_pairs.bam # create index file (.bai)
@@ -72,9 +72,8 @@ samtools flagstat chr21_pairs.bam
 **Run Manta**
 
 ```
-export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
-source activate sv-callers
-configManta.py --bam=$DATA_DIR/chr21_pairs.bam --reference=$DATA_DIR/Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=$DATA_DIR/chr21_pairs.cram
+cd $DATA_DIR && source activate sv-callers # if not done already
+configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
 echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
