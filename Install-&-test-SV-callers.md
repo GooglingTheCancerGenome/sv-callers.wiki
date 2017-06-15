@@ -51,9 +51,9 @@ samtools view -C -@ 8 -f 2 -C -T Homo_sapiens.GRCh37.GATK.illumina.fasta -o chr2
 samtools index -@ 8 chr21_pairs.cram # create index file (.crai)
 ```
 
-Alternatively, use `sambamba` instead of `samtools`.
+Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 
-`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21` # or with -f cram
+`sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21 # or with -f cram`
 
 **Check read pairs statistics**
 
