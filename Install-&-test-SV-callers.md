@@ -32,6 +32,8 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # samtools already inst
 * gridss (1.3.4)
 * samtools (1.4.1)
 * sambamba (0.6.6)
+* bwa (0.7.15-1)
+* R (3.3.2)
 
 **Data set**
 * prostate cancer Illumina data: `/hpc/cog_bioinf/ridder/users/akuzniar`
