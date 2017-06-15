@@ -37,7 +37,11 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # samtools already inst
 
 **Data set**
 * prostate cancer Illumina data: `/hpc/cog_bioinf/ridder/users/akuzniar`
-* input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB) (N.B. process BAM file by selecting only proper read pairs on chr.21)
+* input files (FASTA/BAM/CRAM + index files):
+  * `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB)
+  * `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
+
+Note: To work on a subset of the human genome (e.g. chr.21) select _proper read pairs_.
 
 **Use BAM or CRAM**
 ```
@@ -83,15 +87,18 @@ configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumi
 echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
-The run-time varies between 170-220s.
-
-TODO
 
 **Run GRIDSS**
 
 `gridss gridss.CallVariants --help`
 
+`qsub -N gridss -cwd -V -l h_vmem=32G -pe threaded 8 gridss.sh`
 
-Check run-time, memory use etc.
+**Summary**
+
+|SV caller|threads|run-time|memory use
+|---------|-------|--------|---
+|Manta    |8      |~170s   |518M
+|GRIDSS   |8      |~600s   |12.4G
 
 `qacct -j [job_id]`
