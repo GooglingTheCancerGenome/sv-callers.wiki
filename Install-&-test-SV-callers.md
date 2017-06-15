@@ -92,7 +92,7 @@ watch --interval 10 qstat # monitor job status every 10s
 
 `gridss gridss.CallVariants --help`
 
-`qsub -N gridss -cwd -V -l h_vmem=32G -pe threaded 8 gridss.sh`
+`qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=01:00:00 -pe threaded 8 gridss.sh`
 
 **Summary**
 
