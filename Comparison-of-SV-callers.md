@@ -1,6 +1,6 @@
 |Name|Implementation|Parallelism|I/O formats (version)|
 |----|--------------|-----------|---|
-|Manta|Python/C++|SIMD, jobs (SGE using [pyFlow](https://github.com/Illumina/pyflow)|BAM,CRAM / VCF
+|Manta|Python/C++|SIMD, jobs (SGE using [pyFlow](https://github.com/Illumina/pyflow))|BAM,CRAM / VCF
 |DELLY|C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
 |LUMPY|C++|-|BAM / VCF|
 |GRIDSS|Python/Java|SIMD, threads|BAM,CRAM / VCF,BCF|
