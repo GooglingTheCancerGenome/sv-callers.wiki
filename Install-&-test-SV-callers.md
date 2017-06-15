@@ -96,9 +96,9 @@ watch --interval 10 qstat # monitor job status every 10s
 
 **Summary**
 
-|SV caller|threads|run-time|memory use
-|---------|-------|--------|---
-|Manta    |8      |~170s   |518M
-|GRIDSS   |8      |~600s   |12.4G
+|SV caller|threads|run-time|memory use|
+|---------|-------|--------|----------|
+|Manta    |8      |~170s   |518M      |
+|GRIDSS   |8      |~600s   |12.4G     |
 
 `qacct -j [job_id]`
