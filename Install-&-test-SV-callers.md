@@ -99,7 +99,7 @@ watch --interval 10 qstat # monitor job status every 10s
 |SV caller|threads|run-time|memory use|
 |---------|-------|--------|----------|
 |Manta    |8      |~170s   |518M      |
-|GRIDSS   |8      |~1h 45m |13G       |
+|GRIDSS   |8      |~1h 14m |12G       |
 
 Show jog accounting info
 
