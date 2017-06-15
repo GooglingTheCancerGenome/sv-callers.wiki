@@ -102,6 +102,6 @@ watch --interval 10 qstat # monitor job status every 10s
 |Manta    |8      |~170s   |518M      |
 |GRIDSS   |8      |~1h 14m |12G       |
 
-Show jog accounting info
+Show job accounting log
 
 `qacct -j [job_id|job_name]`
