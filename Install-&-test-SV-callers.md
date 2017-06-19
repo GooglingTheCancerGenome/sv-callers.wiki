@@ -92,9 +92,20 @@ watch --interval 10 qstat # monitor job status every 10s
 
 **Run GRIDSS**
 
-`gridss gridss.CallVariants --help`
+```
+cd $DATA_DIR && source activate sv-callers # if not done already
+gridss gridss.CallVariants --help
+qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=01:00:00 -pe threaded 8 gridss.sh
+```
+Note: use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers/tree/master/scripts/gridss.sh) script
 
-`qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=01:00:00 -pe threaded 8 gridss.sh`
+**Run DELLY**
+
+```
+cd $DATA_DIR && source activate sv-callers # if not done already
+delly call -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21.bcf -x chr21.excl.tsv chr21_pairs.bam
+```
+
 
 **Summary**
 
