@@ -20,7 +20,7 @@ conda config --add channels bioconda
 ```
 conda create --name sv-callers
 source activate sv-callers
-conda install manta delly lumpy-sv gridss sambamba bwa R # samtools already installed as dependency
+conda install manta delly lumpy-sv gridss sambamba bwa R # N.B. samtools/bcftools installed as dependency
 ```
 ## Test runs
 
