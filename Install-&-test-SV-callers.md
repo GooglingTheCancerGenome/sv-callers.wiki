@@ -115,7 +115,7 @@ echo "delly call -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21.bcf -
 |DELLY    |1/8*   |19m 30s  |57M       |
 |GRIDSS   |8      |1h 14m |12G       |
 
-* doesn't seem to use threads as the runtime remains (more or less) the same
+* doesn't seem to use multiple threads as the runtimes are comparable with a single-threaded run
 
 Show job accounting log:
 
