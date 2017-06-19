@@ -1,9 +1,9 @@
 |Name|Implementation|Parallelism|I/O formats (version)|
 |----|--------------|-----------|---|
-|Manta|Python/C++|SIMD, jobs/tasks (SGE using [pyFlow](https://github.com/Illumina/pyflow))|BAM,CRAM / VCF
-|DELLY|C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
-|LUMPY|C++|-|BAM / VCF|
-|GRIDSS|Python/Java|SIMD, threads|BAM,CRAM / VCF,BCF|
+|[Manta](https://github.com/Illumina/manta)|Python/C++|SIMD, jobs/tasks (SGE using [pyFlow](https://github.com/Illumina/pyflow))|BAM,CRAM / VCF
+|[DELLY](https://github.com/dellytools/delly)|C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
+|[LUMPY](https://github.com/arq5x/lumpy-sv)|C++|-|BAM / VCF|
+|[GRIDSS](https://github.com/PapenfussLab/gridss)|Python/Java|SIMD, threads|BAM,CRAM / VCF,BCF|
 
 
 ### Some useful links:
