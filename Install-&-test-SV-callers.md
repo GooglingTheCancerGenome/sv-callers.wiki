@@ -112,7 +112,7 @@ echo "delly call -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21.bcf -
 |SV caller|threads|run-time|memory use|
 |---------|-------|--------|----------|
 |Manta    |8      |~170s   |518M      |
-|DELLY*    |8      |~19m 30s|57M       |
+|DELLY    |1/8*   |~19m 30s|57M       |
 |GRIDSS   |8      |~1h 14m |12G       |
 
 * doesn't seem to use threads as the runtime remains (more or less) the same
