@@ -103,7 +103,7 @@ Note: use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers
 
 ```
 cd $DATA_DIR && source activate sv-callers # if not done already
-echo "delly call -t DEL -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly -cwd -V -l h_rt=02:00:00 -l h_vmem=1G -pe threaded 8
+echo "delly call -t DEL -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly -cwd -V -l h_rt=01:00:00 -l h_vmem=1G -pe threaded 8
 ```
 Note: Delly's usability is not ideal as it needs to be called for each SV type separately.
 
@@ -111,9 +111,9 @@ Note: Delly's usability is not ideal as it needs to be called for each SV type s
 
 |SV caller|threads|run-time|memory use|
 |---------|-------|--------|----------|
-|Manta    |8      |2m 30s   |518M      |
-|DELLY    |1/8*   |19m 30s  |57M       |
-|GRIDSS   |8      |1h 14m |12G       |
+|Manta    |8      |2m 30s  |518M      |
+|DELLY    |1/8*   |19m 30s |57M       |
+|GRIDSS   |8      |1h 14m  |12G       |
 
 * doesn't seem to use multiple threads as the runtimes are comparable with a single-threaded run
 
