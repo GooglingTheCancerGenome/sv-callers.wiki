@@ -111,8 +111,8 @@ Note: use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers
 ```
 cd $DATA_DIR && source activate sv-callers # if not done already
 # enable multi-threading at sample-level, requires more than one BAM file
-# export OMP_NUM_THREADS=8
-# qsub ... -pe threaded 8
+# export OMP_NUM_THREADS=[N]
+# qsub ... -pe threaded [N]
 SV_TYPES=(DEL DUP INV BND INS)
 for t in "${SV_TYPES[@]}"
 do
