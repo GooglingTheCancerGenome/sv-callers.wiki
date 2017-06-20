@@ -113,13 +113,13 @@ Note: Delly's usability is not ideal as it needs to be called for each SV type s
 
 **Summary**
 
-|SV caller|threads|run-time|memory use|
-|---------|-------|--------|----------|
-|Manta    |8      |2m 30s  |518M      |
-|DELLY    |1/8*   |19m 30s |57M       |
-|GRIDSS   |8      |1h 14m  |12G       |
+|SV caller|threads|runtime|memory use|
+|---------|-------|-------|----------|
+|Manta    |8      |2m 30s |518M      |
+|DELLY    |1/8*   |19m 30s|57M       |
+|GRIDSS   |8      |1h 14m |12G       |
 
-* doesn't seem to use multiple threads (except at sample-level) as the runtimes are comparable with a single-threaded run
+* DELLY doesn't use multiple threads (except at sample-level) as the runtimes are comparable with a single-threaded run (data shown for DEL svtype).
 
 Show job accounting log:
 
