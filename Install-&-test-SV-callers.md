@@ -37,7 +37,7 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # N.B. samtools/bcftool
 * bwa (0.7.15)
 * R (3.3.2)
 
-|SV caller|Implementation|Parallelism|I/O formats|
+|sv caller|implementation|parallelism|I/O file formats|
 |----|--------------|-----------|---|
 |[Manta](https://github.com/Illumina/manta)|Python/C++|SIMD, jobs/tasks (SGE using [pyFlow](https://github.com/Illumina/pyflow))|BAM,CRAM / VCF
 |[DELLY](https://github.com/dellytools/delly)|C/C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
@@ -123,12 +123,12 @@ Note: DELLY's usability is not ideal as it needs to be called for each SV type s
 
 **Summary**
 
-|sv caller|threads|runtime|memory use|
-|---------|-------|-------|----------|
-|Manta    |8      |2m 30s |518M      |
-|DELLY    |1      |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_: 1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
-|LUMPY    |1      ||
-|GRIDSS   |8      |1h 14m |12G       |
+|sv caller|# threads|runtime|memory use|
+|---------|---------|-------|----------|
+|Manta    |8        |2m 30s |518M      |
+|DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_: 1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
+|LUMPY    |1        ||
+|GRIDSS   |8        |1h 14m |12G       |
 
 
 Note: Using multi-threaded parallelism in DELLY works with multiple BAM files only. Runtime performance can be further improved (>15%) using core binding (data locality).
