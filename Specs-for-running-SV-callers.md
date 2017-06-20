@@ -151,6 +151,8 @@ ref_splitters_bam=${ref_bam_name/\.bam/\.splitters\.bam}
 -o lumpy_$sample.vcf \
 ```
 
+AK: What's the reason for using `lumpyexpress` rather than `lumpy` cmd?
+
 ### GRIDSS-1.4.0
 
 Accepts coordinate sorted SAM/BAM/CRAM files.  
