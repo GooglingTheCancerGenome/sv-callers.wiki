@@ -103,7 +103,8 @@ Note: use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers
 
 ```
 cd $DATA_DIR && source activate sv-callers # if not done already
-echo "delly call -t DEL -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly -cwd -V -l h_rt=01:00:00 -l h_vmem=1G -pe threaded 8
+SV_TYPE=DEL # or DUP, INV, BND, INS
+echo "delly call -t $SV_TYPE -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21_${SV_TYPE}.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly -cwd -V -l h_rt=01:00:00 -l h_vmem=1G # -pe threaded 8
 ```
 Note: Delly's usability is not ideal as it needs to be called for each SV type separately.
 
