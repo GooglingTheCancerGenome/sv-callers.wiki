@@ -24,7 +24,7 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # N.B. samtools/bcftool
 ```
 ## Test runs
 
-**Hardware**: HPC infrastructure at UMC
+**Compute infra**: HPC at UMC (CentOS Linux rel.7.3)
 
 **Software (version)**
 * manta (1.1.0)
