@@ -119,7 +119,7 @@ do
    echo "delly call -t $t -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21_${t}.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly-$t -cwd -V -l h_rt=01:00:00 -l h_vmem=1G
 done
 ```
-Note: DELLY's usability is not ideal as it needs to be called for each SV type separately.
+Note: DELLY needs to be called for each SV type separately.
 
 **Run LUMPY**
 
