@@ -129,7 +129,7 @@ Note: DELLY needs to be called for each SV type separately.
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |8        |2m 30s |518M      |
-|DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_: 1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
+|DELLY    |1        |_DEL_:20m 19s/ _DUP_:1m 29s/ _INV_:1m 4s/ _INS_:1h 3m/ _BND_:56s|57/ 58.4/ 48.5/ 55M/ 48.5M|
 |LUMPY    |1        ||
 |GRIDSS   |8        |1h 14m |12G       |
 
