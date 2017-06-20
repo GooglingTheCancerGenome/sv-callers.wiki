@@ -15,6 +15,8 @@ NGS structural variant (SV) callers
 
 * [Illumina Analysis Pipeline](https://github.com/UMCUGenetics/IAP) (Perl) wraps Manta and Delly
 
+* [https://github.com/hartwigmedical](Hartwig Medical Foundation)
+
 * [MetaSV](https://github.com/bioinform/metasv) (Python)
 
 * [GATK4](https://github.com/broadinstitute/gatk) (Java)
