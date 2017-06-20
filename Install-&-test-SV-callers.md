@@ -121,6 +121,9 @@ done
 ```
 Note: DELLY's usability is not ideal as it needs to be called for each SV type separately.
 
+**Run LUMPY**
+
+
 **Summary**
 
 |sv caller|# threads|runtime|memory use|
