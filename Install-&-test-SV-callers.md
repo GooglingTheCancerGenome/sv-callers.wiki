@@ -119,17 +119,17 @@ do
    echo "delly call -t $t -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21_${t}.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly-$t -cwd -V -l h_rt=01:00:00 -l h_vmem=1G
 done
 ```
-Note: Delly's usability is not ideal as it needs to be called for each SV type separately.
+Note: DELLY's usability is not ideal as it needs to be called for each SV type separately.
 
 **Summary**
 
 |SV caller|threads|runtime|memory use|
 |---------|-------|-------|----------|
 |Manta    |8      |2m 30s |518M      |
-|DELLY    |1/8*   |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_: 1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
+|DELLY    |1      |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_: 1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
 |GRIDSS   |8      |1h 14m |12G       |
 
-* DELLY doesn't use multiple threads (except at sample-level) as the runtimes are comparable with a single-threaded run.
+Note: Using multi-threaded parallelism in DELLY works with multiple BAM files only.
 
 Show job accounting log:
 
