@@ -29,7 +29,7 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # N.B. samtools/bcftool
 **Software (version)**
 * manta (1.1.0)
 * delly (0.7.7)
-* lumpy-sv (0.2.12)
+* lumpy-sv (0.2.13)
 * gridss (1.3.4)
 * samtools (1.4.1)
 * bcftools (1.4.1)
