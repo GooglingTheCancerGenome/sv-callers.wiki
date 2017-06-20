@@ -37,7 +37,7 @@ conda install manta delly lumpy-sv gridss sambamba bwa R # N.B. samtools/bcftool
 * bwa (0.7.15)
 * R (3.3.2)
 
-|SV caller|Implementation|Parallelism|I/O formats (version)|
+|SV caller|Implementation|Parallelism|I/O formats|
 |----|--------------|-----------|---|
 |[Manta](https://github.com/Illumina/manta)|Python/C++|SIMD, jobs/tasks (SGE using [pyFlow](https://github.com/Illumina/pyflow))|BAM,CRAM / VCF
 |[DELLY](https://github.com/dellytools/delly)|C/C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
