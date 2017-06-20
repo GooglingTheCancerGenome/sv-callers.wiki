@@ -12,6 +12,8 @@
 
 [Autotools](http://markuskimius.wikidot.com/programming:tut:autotools:1)
 
+[Application-level CPU profiling](http://gernotklingler.com/blog/gprof-valgrind-gperftools-evaluation-tools-application-level-cpu-profiling-linux/)
+
 https://computing.llnl.gov/tutorials/parallel_comp/
 
 https://hpc.nih.gov/apps/#ngs
