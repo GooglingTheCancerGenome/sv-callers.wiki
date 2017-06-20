@@ -116,7 +116,7 @@ Note: Delly's usability is not ideal as it needs to be called for each SV type s
 |SV caller|threads|runtime|memory use|
 |---------|-------|-------|----------|
 |Manta    |8      |2m 30s |518M      |
-|DELLY    |1/8*   |DEL:20m 19s; DUP:1m 29s; INV:1m 4s; INS:1h 3m; BND:56s|57M; 58.4M; 48.5M; 55M; 48.5M|
+|DELLY    |1/8*   |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_: 1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
 |GRIDSS   |8      |1h 14m |12G       |
 
 * DELLY doesn't use multiple threads (except at sample-level) as the runtimes are comparable with a single-threaded run.
