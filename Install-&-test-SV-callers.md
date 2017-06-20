@@ -131,7 +131,7 @@ Note: DELLY's usability is not ideal as it needs to be called for each SV type s
 |GRIDSS   |8      |1h 14m |12G       |
 
 
-Note: Using multi-threaded parallelism in DELLY works with multiple BAM files only.
+Note: Using multi-threaded parallelism in DELLY works with multiple BAM files only. Runtime performance can be further improved (>15%) using core binding (data locality).
 
 Show job accounting log:
 
