@@ -20,7 +20,7 @@ conda config --add channels bioconda
 ```
 conda create --name sv-callers
 source activate sv-callers
-conda install manta delly lumpy-sv gridss sambamba samplaster bwa R # N.B. samtools/bcftools installed as dependencies
+conda install manta delly lumpy-sv gridss sambamba samplaster pysam bwa R # N.B. samtools/bcftools installed as dependencies
 ```
 ## Test runs
 
@@ -36,6 +36,7 @@ conda install manta delly lumpy-sv gridss sambamba samplaster bwa R # N.B. samto
 * samblaster (0.1.24)
 * bcftools (1.4.1)
 * bwa (0.7.15)
+* pysam (0.11.2.2)
 * R (3.3.2)
 
 |sv caller|implementation|parallelism|I/O file formats|
@@ -94,7 +95,7 @@ samtools flagstat chr21_pairs.bam
 ```
 cd $DATA_DIR && source activate sv-callers # if not done already
 configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
-echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:30:00 -l h_vmem=10G -pe threaded 8
+echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
 ```
 
@@ -124,13 +125,17 @@ Note: DELLY needs to be called for each SV type separately.
 
 **Run LUMPY**
 
+```
+cd $DATA_DIR && source activate sv-callers # if not done already
+echo "lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=01:00:00 -l h_vmem=10G
+```
 
 **Summary**
 
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
-|Manta    |8        |2m 30s |518M      |
-|DELLY    |1        |_DEL_:20m 19s/ _DUP_:1m 29s/ _INV_:1m 4s/ _INS_:1h 3m/ _BND_:56s|57/ 58.4/ 48.5/ 55M/ 48.5M|
+|Manta    |1/8      |12m 39s/2m 30s|808/518M|
+|DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_ :1h 3m/_BND_ :56s|57/58.4/48.5/55M/48.5M|
 |LUMPY    |1        ||
 |GRIDSS   |8        |1h 14m |12G       |
 
