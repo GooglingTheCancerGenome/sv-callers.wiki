@@ -197,7 +197,7 @@ Note: DELLY needs to be called for each SV type separately.
 
 ```
 cd $DATA_DIR && source activate sv-callers # if not done already
-echo "lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=01:00:00 -l h_vmem=10G
+echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=01:00:00 -l h_vmem=10G
 ```
 
 Note: LUMPY fails to run because it can't find `pysam` or `numpy` libs (which are installed).
