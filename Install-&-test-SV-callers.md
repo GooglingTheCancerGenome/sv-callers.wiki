@@ -122,11 +122,16 @@ prefix: /home/cog/akuzniar/miniconda2/envs/sv-caller
   * `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB)
   * `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
 
-Note: To work on a subset of the human genome (e.g. chr.21) select _proper read pairs_.
+```
+export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
+cd $DATA_DIR
+```
+
+N.B. To work on a subset of the human genome (e.g. chr.21) select _proper read pairs_.
 
 **Use BAM or CRAM**
+
 ```
-export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar && cd $DATA_DIR
 samtools view -bh -@ 8 -f 2 -o chr21_pairs.bam VCAP_dedup.realigned.bam 21
 samtools index -@ 8 chr21_pairs.bam # create index file (.bai)
 ```
@@ -163,7 +168,6 @@ samtools flagstat chr21_pairs.bam
 **Run Manta**
 
 ```
-cd $DATA_DIR && source activate sv-callers # if not done already
 configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
 echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded 8
 watch --interval 10 qstat # monitor job status every 10s
@@ -172,11 +176,10 @@ watch --interval 10 qstat # monitor job status every 10s
 **Run GRIDSS**
 
 ```
-cd $DATA_DIR && source activate sv-callers # if not done already
 gridss gridss.CallVariants --help
 qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=01:00:00 -pe threaded 8 gridss.sh
 ```
-Note: use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers/tree/master/scripts/gridss.sh) script
+Note: Use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers/tree/master/scripts/gridss.sh) wrapper.
 
 **Run DELLY**
 
@@ -196,7 +199,6 @@ Note: DELLY needs to be called for each SV type separately.
 **Run LUMPY**
 
 ```
-cd $DATA_DIR && source activate sv-callers # if not done already
 echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=01:00:00 -l h_vmem=10G
 ```
 
@@ -208,7 +210,7 @@ Note: LUMPY fails to run because it can't find `pysam` or `numpy` libs (which ar
 |---------|---------|-------|----------|
 |Manta    |1/8/16      |12m 39s/3m 7s/1m 52s|808/297/510M|
 |DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_ :1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
-|LUMPY    |1        ||
+|LUMPY    |1        |8m 52s  |241M     |
 |GRIDSS   |8        |1h 14m |12G       |
 
 
