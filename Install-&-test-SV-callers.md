@@ -26,18 +26,87 @@ conda install manta delly lumpy-sv gridss sambamba samblaster pysam bwa R # N.B.
 
 **Compute infra**: HPC at UMC (CentOS Linux rel.7.3)
 
-**Software (version)**
-* manta (1.1.0)
-* delly (0.7.7)
-* lumpy-sv (0.2.13)
-* gridss (1.3.4)
-* samtools (1.4.1)
-* sambamba (0.6.6)
-* samblaster (0.1.24)
-* bcftools (1.4.1)
-* bwa (0.7.15)
-* pysam (0.11.2.2)
-* R (3.3.2)
+**Installed software**
+
+`conda env export -n sv-callers`
+
+```
+name: sv-callers
+channels:
+- bioconda
+- r
+- defaults
+- conda-forge
+dependencies:
+- bcftools=1.4.1=0
+- bwa=0.7.15=1
+- delly=0.7.7=boost1.61_1
+- gawk=4.1.3=1
+- gridss=1.3.4=py27_0
+- htslib=1.4.1=0
+- lumpy-sv=0.2.13=py27_0
+- manta=1.1.0=py27_0
+- pysam=0.11.2.2=py27_0
+- sambamba=0.6.6=0
+- samblaster=0.1.24=0
+- samtools=1.4.1=0
+- boost=1.61.0=py27_0
+- bzip2=1.0.6=3
+- cairo=1.14.8=0
+- curl=7.52.1=0
+- fontconfig=2.12.1=3
+- freetype=2.5.5=2
+- glib=2.50.2=1
+- gmp=6.1.0=0
+- gsl=2.2.1=0
+- harfbuzz=0.9.39=2
+- icu=54.1=0
+- jbig=2.1=0
+- jpeg=9b=0
+- libffi=3.2.1=1
+- libgcc=5.2.0=0
+- libiconv=1.14=0
+- libpng=1.6.27=0
+- libtiff=4.0.6=3
+- libxml2=2.9.4=0
+- mkl=2017.0.1=0
+- mpfr=3.1.5=0
+- ncurses=5.9=10
+- numpy=1.13.0=py27_0
+- openjdk=8.0.121=1
+- openssl=1.0.2l=0
+- pango=1.40.3=1
+- pcre=8.39=1
+- pip=9.0.1=py27_1
+- pixman=0.34.0=0
+- python=2.7.13=0
+- readline=6.2=2
+- setuptools=27.2.0=py27_0
+- sqlite=3.13.0=0
+- tk=8.5.18=0
+- wheel=0.29.0=py27_0
+- xz=5.2.2=1
+- zlib=1.2.8=3
+- r=3.3.2=r3.3.2_0
+- r-base=3.3.2=1
+- r-boot=1.3_18=r3.3.2_0
+- r-class=7.3_14=r3.3.2_0
+- r-cluster=2.0.5=r3.3.2_0
+- r-codetools=0.2_15=r3.3.2_0
+- r-foreign=0.8_67=r3.3.2_0
+- r-kernsmooth=2.23_15=r3.3.2_0
+- r-lattice=0.20_34=r3.3.2_0
+- r-mass=7.3_45=r3.3.2_0
+- r-matrix=1.2_7.1=r3.3.2_0
+- r-mgcv=1.8_16=r3.3.2_0
+- r-nlme=3.1_128=r3.3.2_0
+- r-nnet=7.3_12=r3.3.2_0
+- r-recommended=3.3.2=r3.3.2_0
+- r-rpart=4.1_10=r3.3.2_0
+- r-spatial=7.3_11=r3.3.2_0
+- r-survival=2.40_1=r3.3.2_0
+prefix: /home/cog/akuzniar/miniconda2/envs/sv-caller
+```
 
 |sv caller|implementation|parallelism|I/O file formats|
 |----|--------------|-----------|---|
