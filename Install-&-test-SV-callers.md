@@ -19,9 +19,8 @@ conda config --add channels bioconda
 
 * create & activate a new environment e.g. `sv-callers` and install the tools into it
 ```
-conda create --name sv-callers
+conda create --name sv-callers manta delly lumpy-sv gridss sambamba samblaster bwa R
 source activate sv-callers
-conda install manta delly lumpy-sv gridss sambamba samblaster bwa R
 ```
 ## Test runs
 
