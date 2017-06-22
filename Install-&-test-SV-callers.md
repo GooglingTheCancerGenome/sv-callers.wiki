@@ -176,15 +176,13 @@ watch --interval 10 qstat # monitor job status every 10s
 **Run GRIDSS**
 
 ```
-gridss gridss.CallVariants --help
-qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=01:00:00 -pe threaded 8 gridss.sh
+echo "gridss -Xmx16g gridss.CallVariants WORKER_THREADS=8 TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=02:00:00 -pe threaded 8
 ```
 Note: Use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers/tree/master/scripts/gridss.sh) wrapper.
 
 **Run DELLY**
 
 ```
-cd $DATA_DIR && source activate sv-callers # if not done already
 # enable multi-threading at sample-level, requires more than one BAM file
 # export OMP_NUM_THREADS=[N]
 # qsub ... -pe threaded [N]
