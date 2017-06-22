@@ -210,7 +210,7 @@ Note: LUMPY fails to run because it can't find `pysam` or `numpy` libs (which ar
 |---------|---------|-------|----------|
 |Manta    |1/8/16      |12m 39s/3m 7s/1m 52s|808/297/510M|
 |DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_ :1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
-|LUMPY    |1        |8m 52s  |241M     |
+|LUMPY    |1        |9m 6s  |240M      |
 |GRIDSS   |8        |1h 14m |12G       |
 
 
