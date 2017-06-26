@@ -208,7 +208,7 @@ echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pair
 |Manta    |1/8/16      |12m 39s/3m 7s/1m 52s|808/297/510M|
 |DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_ :1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
 |LUMPY    |1        |9m 6s  |240M      |
-|GRIDSS   |1/8/16   |1h 42m/1h 7m/...|12.8/10.4G/...|
+|GRIDSS   |1/8/16   |1h 42m/1h 7m/1h 1m 33s|12.8/10.4/14.7G|
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality).
 
