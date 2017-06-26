@@ -177,9 +177,9 @@ watch --interval 10 qstat # monitor job status every 10s
 ```
 # first clean-up
 # rm -fr gridss* *.dict
-echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=8 TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss -cwd -V -l h_vmem=32G -l h_rt=02:00:00 -pe threaded 8
+THREADS=16
+echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss-16 -cwd -V -l h_vmem=64G -l h_rt=02:00:00 -pe threaded ${THREADS}
 ```
-Note: Use this [gridss.sh](https://github.com/GooglingTheCancerGenome/sv-callers/tree/master/scripts/gridss.sh) wrapper.
 
 **Run DELLY**
 
@@ -200,8 +200,6 @@ Note: DELLY needs to be called for each SV type separately.
 ```
 echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=00:30:00 -l h_vmem=10G
 ```
-
-Note: LUMPY fails to run because it can't find `pysam` or `numpy` libs (which are installed).
 
 **Summary**
 
