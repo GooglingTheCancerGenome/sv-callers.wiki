@@ -15,12 +15,11 @@ NGS structural variant (SV) callers
 
 * [Illumina Analysis Pipeline](https://github.com/UMCUGenetics/IAP) (Perl) wraps Manta and Delly
 
-* [Hartwig Medical Foundation github](https://github.com/hartwigmedical)
-
 * [MetaSV](https://github.com/bioinform/metasv) (Python)
 
 * [GATK4](https://github.com/broadinstitute/gatk) (Java)
 
+* [Hartwig Medical Foundation](https://github.com/hartwigmedical)
 
 Simulation tools/benchmarks
 --------------------------
@@ -42,7 +41,7 @@ Simulation tools/benchmarks
 
 * [HuRef Variant Gold Set](https://science.bina.com/science/huref-variant-gold-set)
 
-* [GIAB](https://www.nist.gov/programs-projects/genome-bottle) - [Somatic truth set](https://github.com/hbc/projects/tree/master/giab_somatic)
+* [Genome in the Bottle (GIAB)](https://www.nist.gov/programs-projects/genome-bottle) - [Somatic truth set](https://github.com/hbc/projects/tree/master/giab_somatic)
 
 * [NA12878/NA24385 tumor-like mixture](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/use_cases/mixtures/UMCUTRECHT_NA12878_NA24385_mixture_10052016/README-NA12878_NA24385_mixture.txt) (Hartwig Medical Foundation)
 
