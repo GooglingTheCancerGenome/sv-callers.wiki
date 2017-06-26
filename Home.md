@@ -44,6 +44,8 @@ Simulation tools/benchmarks
 
 * [GIAB](https://www.nist.gov/programs-projects/genome-bottle)
 
+* [NA12878/NA24385 tumor-like mixture](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/use_cases/mixtures/UMCUTRECHT_NA12878_NA24385_mixture_10052016/README-NA12878_NA24385_mixture.txt) (Hartwig Medical Foundation)
+
 Alignment/variant call formats
 ------------------------------
 
