@@ -12,7 +12,7 @@ Manta: `Z424_manta/results/variants/diploidSV.vcf.gz` (germline)
 
 Delly: `Delly_17patient_somatic/Z424_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf` (merged) 
 
-Delly: `Delly_17patient_germline/Z424_germline_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf` (merged)
+Delly: `Delly_17patient_germline/Z424_germline_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf`
 
 Lumpy: `Z424/Lumpy/somatic_SVs/Z424/lumpy_Z424.vcf`
 
