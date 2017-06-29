@@ -6,11 +6,11 @@
 
 base dir: `/hpc/cog_bioinf/ridder/users/cshneider/Breast_Cancer_Pilot_outside_IAP/`
 
-Manta: `Z424_Z424/results/variants/somaticSV.vcf.gz` 
-
+Manta: `Z424_Z424/results/variants/somaticSV.vcf.gz`
+ 
 Manta: `Z424_manta/results/variants/diploidSV.vcf.gz` (germline)
 
-Delly: `Delly_17patient_somatic/Z424_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf` (merged)
+Delly: `Delly_17patient_somatic/Z424_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf` (merged) 
 
 Delly: `Delly_17patient_germline/Z424_germline_Delly_filtered2_SVs_copy/Z424_ALL_SVs.vcf` (merged)
 
