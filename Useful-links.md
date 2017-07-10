@@ -21,3 +21,5 @@ https://hpc.oit.uci.edu/
 [Intel's ThreadChecker](https://software.intel.com/en-us/articles/intel-thread-checker-documentation/)
 
 [NumPy/SciPy with Intel MKL](https://software.intel.com/en-us/articles/numpyscipy-with-intel-mkl)
+
+[BD2KGenomics](https://github.com/BD2KGenomics)
