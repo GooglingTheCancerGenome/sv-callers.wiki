@@ -118,7 +118,9 @@ prefix: /home/cog/akuzniar/miniconda2/envs/sv-caller
 **Data set**
 * prostate cancer Illumina data: `/hpc/cog_bioinf/ridder/users/akuzniar`
 * input files (FASTA/BAM/CRAM + index files):
-  * `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB)
+  * `VCAP_dedup.realigned.bam`(79GB)
+     * `chr21_pairs.bam|cram`(1.6GB|0.7GB)
+     * `chr1_pairs.bam|cram`(5.8GB|...)
   * `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
 
 ```
