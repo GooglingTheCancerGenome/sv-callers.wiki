@@ -60,6 +60,8 @@ Other useful tools
 
 * [Sambamba](https://github.com/lomereiter/sambamba)
 
+* [svtools](https://github.com/hall-lab/svtools)
+
 Formats / Parsers
 ------------------
 * [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
