@@ -172,7 +172,7 @@ samtools flagstat chr21_pairs.bam
 configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
 THREADS=1
 echo "./runWorkflow.py -m local -j ${THREADS}" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded $THREADS
-# ./runWorkflow.py -m sge -j 8
+# ./runWorkflow.py -m sge -j 8 # submitted as 'pyflowTask'
 watch --interval 10 qstat # monitor job status every 10s
 ```
 
