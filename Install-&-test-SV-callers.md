@@ -149,8 +149,9 @@ Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 
 **Check read pairs statistics**
 
+`samtools flagstat chr21_pairs.bam`
+
 ```
-samtools flagstat chr21_pairs.bam
 20672736 + 0 in total (QC-passed reads + QC-failed reads)
 37338 + 0 secondary
 0 + 0 supplementary
@@ -166,6 +167,23 @@ samtools flagstat chr21_pairs.bam
 0 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
 
+`samtools flagstat chr1_pairs.bam`
+
+```
+80671804 + 0 in total (QC-passed reads + QC-failed reads)
+150516 + 0 secondary
+0 + 0 supplementary
+9041508 + 0 duplicates
+80671804 + 0 mapped (100.00% : N/A)
+80521288 + 0 paired in sequencing
+40260644 + 0 read1
+40260644 + 0 read2
+80521288 + 0 properly paired (100.00% : N/A)
+80521288 + 0 with itself and mate mapped
+0 + 0 singletons (0.00% : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+```
 **Run Manta**
 
 ```
