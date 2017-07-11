@@ -170,26 +170,18 @@ samtools flagstat chr21_pairs.bam
 
 ```
 configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
-echo "./runWorkflow.py -m local -j 8" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded 8
+THREADS=1
+echo "./runWorkflow.py -m local -j ${THREADS}" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded $THREADS
 # ./runWorkflow.py -m sge -j 8
 watch --interval 10 qstat # monitor job status every 10s
-```
-
-**Run GRIDSS**
-
-```
-# first clean-up
-# rm -fr gridss* *.dict
-THREADS=16
-echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss-16 -cwd -V -l h_vmem=64G -l h_rt=02:00:00 -pe threaded ${THREADS}
 ```
 
 **Run DELLY**
 
 ```
 # enable multi-threading at sample-level, requires more than one BAM file
-# export OMP_NUM_THREADS=[N]
-# qsub ... -pe threaded [N]
+# export OMP_NUM_THREADS=1
+# qsub ... -pe threaded $OMP_NUM_THREADS
 SV_TYPES=(DEL DUP INV BND INS)
 for t in "${SV_TYPES[@]}"
 do
@@ -202,6 +194,14 @@ Note: DELLY needs to be called for each SV type separately.
 
 ```
 echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=00:30:00 -l h_vmem=10G
+```
+
+**Run GRIDSS**
+
+```
+rm -fr gridss* *.dict # clean-up first
+THREADS=1
+echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss-16 -cwd -V -l h_vmem=64G -l h_rt=02:00:00 -pe threaded $THREADS
 ```
 
 **Summary**
