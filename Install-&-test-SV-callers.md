@@ -187,7 +187,7 @@ Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 **Run Manta**
 
 ```
-configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
+configManta.py --tumorBam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with *.cram
 THREADS=1
 echo "./runWorkflow.py -m local -j ${THREADS}" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded $THREADS
 # ./runWorkflow.py -m sge -j $THREADS # submitted as pyflowTask(s)
