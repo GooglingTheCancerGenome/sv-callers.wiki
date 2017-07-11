@@ -190,7 +190,7 @@ Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 configManta.py --bam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with --bam=chr21_pairs.cram
 THREADS=1
 echo "./runWorkflow.py -m local -j ${THREADS}" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded $THREADS
-# ./runWorkflow.py -m sge -j 8 # submitted as 'pyflowTask'
+# ./runWorkflow.py -m sge -j $THREADS # submitted as pyflowTask(s)
 watch --interval 10 qstat # monitor job status every 10s
 ```
 
@@ -237,7 +237,7 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |sv caller|# threads|runtime (`ru_wallclock`)|memory use (`maxvmem`)|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |...    |...       |
-|DELLY    |1        |_DEL_: /_DUP_: /_INV_: /_INS_ :/_BND_: |...|
+|DELLY    |1        |_DEL_: 1h 12m/_DUP_: 3m 21s/_INV_: 2m 54s/_INS_ :/_BND_: 2m 23s|252/272/49.6/.../49.6M|
 |LUMPY    |1        |38m 21s|1G|
 |GRIDSS   |1/8/16   |...    |...       |
 
