@@ -54,6 +54,8 @@ Other useful tools
 ------------------
 * [NCBI Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/)
 
+* [svviz](https://github.com/svviz/svviz)
+
 * [Samtools](http://www.htslib.org/)
 
 * [Bamtools](https://github.com/pezmaster31/bamtools)
