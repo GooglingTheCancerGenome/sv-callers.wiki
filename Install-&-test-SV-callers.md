@@ -225,7 +225,7 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 **Summary**
 * chr.21
 
-|sv caller|# threads|runtime (`ru_wallclock`)|memory use (`maxvmem`)|
+|sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |12m 39s/3m 7s/1m 52s|808/297/510M|
 |DELLY    |1        |_DEL_: 20m 19s/_DUP_: 1m 29s/_INV_: 1m 4s/_INS_ :1h 3m/_BND_: 56s|57/58.4/48.5/55M/48.5M|
@@ -234,14 +234,14 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 
 * chr.1
 
-|sv caller|# threads|runtime (`ru_wallclock`)|memory use (`maxvmem`)|
+|sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |...    |...       |
 |DELLY    |1        |_DEL_: 1h 12m/_DUP_: 3m 21s/_INV_: 2m 54s/_INS_: 1h 23m/_BND_: 2m 23s|252/272/49.6/250/49.6M|
 |LUMPY    |1        |38m 21s|1G        |
 |GRIDSS   |1        |2h 54m |18.3G     |
 
-Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality).
+Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
 Show job accounting log:
 
