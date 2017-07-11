@@ -189,7 +189,7 @@ Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 ```
 configManta.py --tumorBam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with *.cram
 THREADS=1
-echo "./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta -cwd -l h_rt=00:15:00 -l h_vmem=1G -pe threaded $THREADS
+echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta -cwd -V -l h_rt=01:00:00 -l h_vmem=1G -pe threaded $THREADS
 # ./runWorkflow.py -m sge -j $THREADS # submitted to SGE cluster as pyflowTask(s)
 watch --interval 10 qstat # monitor job status every 10s
 ```
@@ -238,8 +238,8 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |...    |...       |
 |DELLY    |1        |_DEL_: 1h 12m/_DUP_: 3m 21s/_INV_: 2m 54s/_INS_: 1h 23m/_BND_: 2m 23s|252/272/49.6/250/49.6M|
-|LUMPY    |1        |38m 21s|1G|
-|GRIDSS   |1/8/16   |...    |...       |
+|LUMPY    |1        |38m 21s|1G        |
+|GRIDSS   |1        |2h 54m |18.3G     |
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality).
 
