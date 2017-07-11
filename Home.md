@@ -21,6 +21,8 @@ NGS structural variant (SV) callers
 
 * [Hartwig Medical Foundation](https://github.com/hartwigmedical)
 
+* [Merging SV calls](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/)
+
 Simulation tools/benchmarks
 --------------------------
 * [Pysim](https://github.com/xyc0813/pysim/)
