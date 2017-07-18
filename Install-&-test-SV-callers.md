@@ -187,7 +187,7 @@ N.B. To work on a subset of the human genome (e.g. chr.21) select _proper read p
 ```
 **Run Manta**
 
-* tumor sample
+* tumor sample (chr.21)
 
 ```
 configManta.py --tumorBam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with *.cram
@@ -205,7 +205,7 @@ echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | 
 
 **Run DELLY**
 
-* tumor sample
+* tumor sample (chr.21)
 ```
 # enable multi-threading at sample-level, requires more than one BAM file
 # export OMP_NUM_THREADS=1
@@ -231,8 +231,15 @@ Note: DELLY needs to be called for each SV type separately.
 
 **Run LUMPY**
 
+* tumor sample (chr.21)
 ```
-echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=00:30:00 -l h_vmem=10G
+echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=00:30:00 -l h_vmem=1G
+```
+
+* tumor-normal samples
+
+```
+echo ". activate sv-callers; lumpyexpress -B Z424-10B00A0_dedup.realigned.bam,Z424-00A00A0_dedup.realigned.bam -o lumpy-Z424.vcf" | qsub -N lumpy -cwd -V -l h_rt=10:00:00 -l h_vmem=8G
 ```
 
 **Run GRIDSS**
