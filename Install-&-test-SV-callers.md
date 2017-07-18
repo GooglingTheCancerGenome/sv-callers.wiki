@@ -189,7 +189,7 @@ Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 ```
 configManta.py --tumorBam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with *.cram
 THREADS=1
-echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta -cwd -V -l h_rt=01:00:00 -l h_vmem=1G -pe threaded $THREADS
+echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta-${THREADS} -cwd -V -l h_rt=01:00:00 -l h_vmem=1G -pe threaded $THREADS
 # ./runWorkflow.py -m sge -j $THREADS # submitted to SGE cluster as pyflowTask(s)
 watch --interval 10 qstat # monitor job status every 10s
 ```
@@ -219,7 +219,7 @@ echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pair
 ```
 rm -fr *gridss* *.dict snappy* # clean-up temp dirs & files
 THREADS=1
-echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss-16 -cwd -V -l h_vmem=64G -l h_rt=02:00:00 -pe threaded $THREADS
+echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss-${THREADS} -cwd -V -l h_vmem=64G -l h_rt=02:00:00 -pe threaded $THREADS
 ```
 
 **Summary**
