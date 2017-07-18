@@ -248,13 +248,13 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |Manta    |1/8/16   |23m 54s/3m 54s/2m 38s|70/260.2/440.9M|
 |DELLY    |1        |_DEL_: 1h 12m _DUP_: 3m 21s _INV_: 2m 54s _INS_: 1h 23m _BND_: 2m 23s|_DEL_: 252 _DUP_: 272 _INV_: 49.6 _INS_: 250 _BND_: 49.6M|
 |LUMPY    |1        |38m 21s|1G        |
-|GRIDSS   |1/8/16   |2h 54m/1h 2m/. |18.3/18/.G|
+|GRIDSS   |1/8/16   |2h 54m/1h 2m/58m 40s|18.3/18/17.8G|
 
 * all chromosomes (tumor-normal samples)
 
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
-|Manta    |1/8/16   |././34m 57s|././3.1G  |
+|Manta    |1/8/16   |./1h 27m/34m 57s|./1.6/3.1G  |
 |DELLY    |1/2      |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./. |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./.|
 |LUMPY    |1        |.      |.         |
 |GRIDSS   |1/8/16   |.      |.         |
