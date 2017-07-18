@@ -187,12 +187,20 @@ N.B. To work on a subset of the human genome (e.g. chr.21) select _proper read p
 ```
 **Run Manta**
 
+* tumor only
+
 ```
 configManta.py --tumorBam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with *.cram
 THREADS=1
-echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta-${THREADS} -cwd -V -l h_rt=01:00:00 -l h_vmem=1G -pe threaded $THREADS
-# ./runWorkflow.py -m sge -j $THREADS # submitted to SGE cluster as pyflowTask(s)
-watch --interval 10 qstat # monitor job status every 10s
+echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta-${THREADS} -cwd -V -l h_rt=00:30:00 -l h_vmem=1G -pe threaded ${THREADS}
+# ./runWorkflow.py -m sge -j $THREADS # submit directly to SGE cluster as pyflowTask(s)
+```
+
+* tumor-normal
+
+```
+configManta.py --tumorBam=Z424-10B00A0_dedup.realigned.bam --normalBam=Z424-00A00A0_dedup.realigned.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. 
+echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | qsub -N manta-${THREADS} -cwd -V -l h_rt=07:00:00 -l h_vmem=2G -pe threaded ${THREADS}
 ```
 
 **Run DELLY**
@@ -253,6 +261,6 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
-Show job accounting log:
+Monitor jobs: `watch --interval 10 qstat`
 
-`qacct -j [job_id|job_name]`
+Show job accounting log: `qacct -j [job_id|job_name]`
