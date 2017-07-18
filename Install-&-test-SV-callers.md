@@ -254,7 +254,7 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
-|Manta    |1/8/16   |././.  |././.     |
+|Manta    |1/8/16   |././34m 57s|././3.1G  |
 |DELLY    |1/2      |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./. |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./.|
 |LUMPY    |1        |.      |.         |
 |GRIDSS   |1/8/16   |.      |.         |
