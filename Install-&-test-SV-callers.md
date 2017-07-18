@@ -118,11 +118,11 @@ prefix: /home/cog/akuzniar/miniconda2/envs/sv-caller
 **Data sets**
 1. Prostate cancer sample
    * based dir: `/hpc/cog_bioinf/ridder/users/akuzniar`
-   * input files: `VCAP_dedup.realigned.bam`(79GB) -> `chr21_pairs.bam|cram`(1.6GB|0.7GB) or `chr1_pairs.bam|cram`(5.8GB|...), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
+   * input files: `VCAP_dedup.realigned.bam`(79GB)->`chr21_pairs.bam|cram`(1.6GB|0.7GB) or `chr1_pairs.bam|cram`(5.8GB|...), `Homo_sapiens.GRCh37.GATK.illumina.fasta`(3GB)
 
 2. Tumor-Normal (blood) samples:
    * base dir: `/hpc/cog_bioinf/ridder/users/akuzniar`
-   * input files: `Z424-10B00A0_dedup.realigned.bam (63GB; T)` and `Z424-00A00A0_dedup.realigned.bam` (61GB; N)
+   * input files: `Z424-10B00A0_dedup.realigned.bam`(63GB; T) and `Z424-00A00A0_dedup.realigned.bam`(61GB; N)
 
 ```
 export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
