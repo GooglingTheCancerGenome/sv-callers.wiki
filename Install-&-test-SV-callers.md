@@ -129,8 +129,6 @@ export DATA_DIR=/hpc/cog_bioinf/ridder/users/akuzniar
 cd $DATA_DIR
 ```
 
-N.B. To work on a subset of the human genome (e.g. chr.21) select _proper read pairs_.
-
 **Use BAM or CRAM**
 
 ```
@@ -147,6 +145,8 @@ samtools index -@ 8 chr21_pairs.cram # create index file (.crai)
 Alternatively, use `sambamba` (with BAM/CRAM) instead of `samtools`.
 
 `sambamba view -o chr21.bam -f bam -F "proper_pair" -t 8 VCAP_dedup.realigned.bam 21 # or with -f cram`
+
+N.B. To work on a subset of the human genome (e.g. chr.21) select _proper read pairs_.
 
 **Check read pairs statistics**
 
