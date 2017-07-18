@@ -187,7 +187,7 @@ N.B. To work on a subset of the human genome (e.g. chr.21) select _proper read p
 ```
 **Run Manta**
 
-* tumor only
+* tumor sample
 
 ```
 configManta.py --tumorBam=chr21_pairs.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. # or with *.cram
@@ -196,7 +196,7 @@ echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | 
 # ./runWorkflow.py -m sge -j $THREADS # submit directly to SGE cluster as pyflowTask(s)
 ```
 
-* tumor-normal
+* tumor-normal samples
 
 ```
 configManta.py --tumorBam=Z424-10B00A0_dedup.realigned.bam --normalBam=Z424-00A00A0_dedup.realigned.bam --reference=Homo_sapiens.GRCh37.GATK.illumina.fasta --runDir=. 
@@ -205,16 +205,28 @@ echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | 
 
 **Run DELLY**
 
+* tumor sample
 ```
 # enable multi-threading at sample-level, requires more than one BAM file
 # export OMP_NUM_THREADS=1
+# export OMP_PROC_BIND=TRUE # if OMP_NUM_THREADS > 1
 # qsub ... -pe threaded $OMP_NUM_THREADS
 SV_TYPES=(DEL DUP INV BND INS)
 for t in "${SV_TYPES[@]}"
 do
-   echo "delly call -t $t -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21_${t}.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly-$t -cwd -V -l h_rt=01:00:00 -l h_vmem=1G
+   echo "delly call -t ${t} -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21_${t}.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly-${t}-${OMP_NUM_THREADS} -cwd -V -l h_rt=01:00:00 -l h_vmem=1G
 done
 ```
+
+* tumor-normal samples
+
+```
+for t in "${SV_TYPES[@]}"
+do
+   echo "delly call -t ${t} -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly-${t}_Z424.bcf Z424-10B00A0_dedup.realigned.bam Z424-00A00A0_dedup.realigned.bam" | qsub -N delly-${t}-${OMP_NUM_THREADS} -cwd -V -l h_rt=20:00:00 -l h_vmem=8G
+done
+```
+
 Note: DELLY needs to be called for each SV type separately.
 
 **Run LUMPY**
