@@ -232,7 +232,7 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 ```
 
 **Summary**
-* chr.21
+* chromosome 21 (tumor sample)
 
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
@@ -241,14 +241,14 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |LUMPY    |1        |9m 6s  |240M      |
 |GRIDSS   |1/8/16   |1h 42m/1h 7m/1h 1m 33s|12.8/10.4/14.7G|
 
-* chr.1
+* chromosome 1 (tumor sample)
 
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |23m 54s/3m 54s/2m 38s|70/260.2/440.9M|
 |DELLY    |1        |_DEL_: 1h 12m/_DUP_: 3m 21s/_INV_: 2m 54s/_INS_: 1h 23m/_BND_: 2m 23s|252/272/49.6/250/49.6M|
 |LUMPY    |1        |38m 21s|1G        |
-|GRIDSS   |1        |2h 54m |18.3G     |
+|GRIDSS   |1/8/16   |2h 54m/./. |18.3G/./.|
 
 * all chromosomes (tumor-normal samples)
 
@@ -257,7 +257,7 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |Manta    |1/8/16   |././.  |././.     |
 |DELLY    |1        |_DEL_: /_DUP_: /_INV_: /_INS_: /_BND_: |././././.|
 |LUMPY    |1        |.      |.         |
-|GRIDSS   |1        |.      |.         |
+|GRIDSS   |1/8/16   |.      |.         |
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
