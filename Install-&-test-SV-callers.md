@@ -217,7 +217,7 @@ echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pair
 **Run GRIDSS**
 
 ```
-rm -fr *gridss* *.dict # clean-up temp dirs & files
+rm -fr *gridss* *.dict snappy* # clean-up temp dirs & files
 THREADS=1
 echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WORKING_DIR=. REFERENCE_SEQUENCE=Homo_sapiens.GRCh37.GATK.illumina.fasta INPUT=chr21_pairs.bam OUTPUT=gridss_chr21.vcf ASSEMBLY=gridss_assembly.bam" | qsub -N gridss-16 -cwd -V -l h_vmem=64G -l h_rt=02:00:00 -pe threaded $THREADS
 ```
