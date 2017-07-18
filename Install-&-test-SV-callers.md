@@ -248,8 +248,8 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |././.  |././.     |
 |DELLY    |1        |_DEL_: /_DUP_: /_INV_: /_INS_: /_BND_: |././././.|
-|LUMPY    |1        |.      |1G        |
-|GRIDSS   |1        |.      |18.3G     |
+|LUMPY    |1        |.      |.         |
+|GRIDSS   |1        |.      |.         |
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
