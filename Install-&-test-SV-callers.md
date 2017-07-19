@@ -289,7 +289,7 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
-TODO: Debug/resubmit DELLY jobs as these failed/exited prematurely: segmentation fault (_INV_ and _DUP_) or exceeded runtime limit (other).
+TODO: DELLY jobs with 2 threads failed/exited prematurely: segmentation fault (_INV_ and _DUP_) or exceeded runtime limit (other). Debug/resubmit.
 
 Monitor jobs: `watch --interval 10 qstat`
 
