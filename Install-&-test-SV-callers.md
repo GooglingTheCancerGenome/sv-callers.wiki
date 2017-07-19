@@ -235,13 +235,14 @@ Note: DELLY needs to be called for each SV type separately.
 ```
 echo ". activate sv-callers; lumpyexpress -B chr21_pairs.bam -o lumpy_chr21_pairs.vcf" | qsub -N lumpy -cwd -V -l h_rt=00:30:00 -l h_vmem=1G
 ```
-TODO: To (potentially) speed-up the execution, extract split and discordant reads using SAMBAMBA instead of SAMBLASTER prior running LUMPY(express). For this, use `-S` and `-D` options of LUMPY. Also time the extraction of the reads using SAMTOOLS vs. SAMBAMBA.
 
 * tumor-normal samples
 
 ```
 echo ". activate sv-callers; lumpyexpress -B Z424-10B00A0_dedup.realigned.bam,Z424-00A00A0_dedup.realigned.bam -o lumpy-Z424.vcf" | qsub -N lumpy -cwd -V -l h_rt=10:00:00 -l h_vmem=8G
 ```
+
+TODO: To (potentially) speed-up the execution, extract split and discordant reads using SAMBAMBA instead of SAMBLASTER prior running LUMPY(express). For this, use `-S` and `-D` options of LUMPY. Also time the extraction of the reads using SAMTOOLS vs. SAMBAMBA.
 
 **Run GRIDSS**
 
