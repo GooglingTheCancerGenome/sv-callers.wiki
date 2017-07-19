@@ -289,7 +289,7 @@ echo ". activate sv-callers; gridss -Xmx31g gridss.CallVariants WORKER_THREADS=$
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
-TODO: DELLY jobs with 2 threads failed/exited prematurely: segmentation fault (_INV_ and _DUP_: incorrect output path) or exceeded runtime limit (other). There are warnings concerning the index files (.bai) which are older than the corresponding data files (.bam)!
+TODO: All DELLY jobs with 2 threads failed/exited prematurely: segmentation fault (_INV_ and _DUP_: incorrect output path) or exceeded runtime limit (other). Similarly, LUMPY execution exited prematurely due to exceeded memory requirements (>8GB). Both tools show warnings concerning the index files (.bai) which are older than the corresponding data files (.bam)!
 
 Monitor jobs: `watch --interval 10 qstat`
 
