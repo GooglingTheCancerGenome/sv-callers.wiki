@@ -289,13 +289,7 @@ echo ". activate sv-callers; gridss -Xmx31g gridss.CallVariants WORKER_THREADS=$
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
-TODO: DELLY jobs with 2 threads failed/exited prematurely: segmentation fault (_INV_ and _DUP_: incorrect output path) or exceeded runtime limit (other). Also there are warning concerning the index files (.bai) which seem to be older than the BAM file.
-
-```
--rwxrwxr-x. 1 sboymans cog_bioinf 8.4M Apr 26 06:45 /hpc/cog_bioinf/cuppen/processed_data/external/HMFreg0002/Z424-10B00A0_dedup.realigned.bai
-[akuzniar@hpcs03 data]$ ls -lh /hpc/cog_bioinf/cuppen/processed_data/external/HMFreg0002/Z424-10B00A0_dedup.realigned.bam
--rwxrwxr-x. 1 sboymans cog_bioinf 63G Apr 26 06:55 /hpc/cog_bioinf/cuppen/processed_data/external/HMFreg0002/Z424-10B00A0_dedup.realigned.bam
-```
+TODO: DELLY jobs with 2 threads failed/exited prematurely: segmentation fault (_INV_ and _DUP_: incorrect output path) or exceeded runtime limit (other). There are warnings concerning the index files (.bai) which are older than the corresponding BAM files!
 
 Monitor jobs: `watch --interval 10 qstat`
 
