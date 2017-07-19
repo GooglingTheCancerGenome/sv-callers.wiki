@@ -283,11 +283,13 @@ echo "gridss -Xmx31g gridss.CallVariants WORKER_THREADS=${THREADS} TMP_DIR=. WOR
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |7h/1h 27m/34m 57s|248M/1.6/3.1G|
-|DELLY    |1/2      |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./. |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./.|
+|DELLY    |1/2      |_DEL_:./>10h _DUP_:./>4h 15m _INV_:./>4h 17m _INS_:./>10h _BND_:./>10h |_DEL_:./289.7M _DUP_:./496.4 _INV_:./478.9M _INS_:./282.1M _BND_:./1.2G|
 |LUMPY    |1        |.      |.         |
 |GRIDSS   |1/8/16   |.      |.         |
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
+
+TODO: Debug/resubmit DELLY jobs as these failed/exited prematurely: segmentation fault (_INV_ and _DUP_) or exceeded runtime limit (other).
 
 Monitor jobs: `watch --interval 10 qstat`
 
