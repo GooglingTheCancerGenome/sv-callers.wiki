@@ -23,3 +23,5 @@ https://hpc.oit.uci.edu/
 [NumPy/SciPy with Intel MKL](https://software.intel.com/en-us/articles/numpyscipy-with-intel-mkl)
 
 [BD2KGenomics](https://github.com/BD2KGenomics)
+
+[dbVar: overview of structural variation](https://www.ncbi.nlm.nih.gov/dbvar/content/overview/)
