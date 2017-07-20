@@ -47,6 +47,8 @@ Simulation tools/benchmarks
 
 * [NA12878/NA24385 tumor-like mixture](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/use_cases/mixtures/UMCUTRECHT_NA12878_NA24385_mixture_10052016/README-NA12878_NA24385_mixture.txt) (Hartwig Medical Foundation)
 
+* [Google Genomics](http://googlegenomics.readthedocs.io/en/latest/use_cases/discover_public_data/genomic_data_toc.html)
+
 Alignment/variant call formats
 ------------------------------
 
