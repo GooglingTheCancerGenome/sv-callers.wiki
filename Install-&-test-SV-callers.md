@@ -294,9 +294,9 @@ echo ". activate sv-callers; gridss -Xmx31g gridss.CallVariants WORKER_THREADS=$
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |7h/1h 27m/34m 57s|248M/1.6/3.1G|
-|DELLY    |1/2      |_DEL_:./>10h _DUP_:./>4h 15m _INV_:./>4h 17m _INS_:./>10h _BND_:./>10h |_DEL_:./289.7M _DUP_:./496.4 _INV_:./478.9M _INS_:./282.1M _BND_:./1.2G|
-|LUMPY    |1        |>3h 14m |>8G      |
-|GRIDSS   |1/8/16   |.      |.         |
+|DELLY    |1/2      |_DEL_:./17h 29m _DUP_:./3h 37m _INV_:./3h 58m _INS_:./19h 30m _BND_:./>20h |_DEL_:./514.8M _DUP_:./465.8M _INV_:./468.5M _INS_:./324.5M _BND_:./2.6G|
+|LUMPY    |1        |10h 45m|9.4G      |
+|GRIDSS   |1/8/16   |././14h 33m|././42G  |
 
 Note: In DELLY the multi-threaded parallelism works only if multiple BAM files are used. Its runtime performance can be further improved (>15%) using core binding (data locality). runtime=`ru_wallclock` and memory use=`maxvmem`
 
