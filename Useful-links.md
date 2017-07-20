@@ -25,3 +25,7 @@ https://hpc.oit.uci.edu/
 [BD2KGenomics](https://github.com/BD2KGenomics)
 
 [dbVar: overview of structural variation](https://www.ncbi.nlm.nih.gov/dbvar/content/overview/)
+
+[Database of Genomic Variants (DGV)](http://dgv.tcag.ca/dgv/app/home)
+
+[Database of Genomic Variants archive (DGVa)](https://www.ebi.ac.uk/dgva)
