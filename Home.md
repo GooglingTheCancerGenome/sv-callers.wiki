@@ -29,6 +29,8 @@ Simulation tools/benchmarks
 
 * [SCNVSim](https://sourceforge.net/projects/scnvsim/)
 
+* [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
+
 * [VarSim](https://github.com/bioinform/varsim)
 
 * [bamsurgeon](https://github.com/adamewing/bamsurgeon)
@@ -71,6 +73,7 @@ Other useful tools
 Formats / Parsers
 ------------------
 * [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
+* [SAMv1](https://samtools.github.io/hts-specs/SAMv1.pdf)
 * [PyVCF](https://pyvcf.readthedocs.io/en/latest/)
 * [Roel Janssen's genomics-data-parser](https://github.com/UMCUGenetics/genomics-data-parser)
 * [Pysam](https://github.com/pysam-developers/pysam) (supports SAM/BAM/VCF/BCF)
