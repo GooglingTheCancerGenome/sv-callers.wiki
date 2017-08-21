@@ -62,6 +62,8 @@ Other useful tools
 
 * [svviz](https://github.com/svviz/svviz)
 
+* [ViVar](https://www.cmgg.be/vivar/)
+
 * [Samtools](http://www.htslib.org/)
 
 * [Bamtools](https://github.com/pezmaster31/bamtools)
