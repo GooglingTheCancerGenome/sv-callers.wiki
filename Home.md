@@ -75,6 +75,8 @@ Other useful tools
 
 * [merging-sv-calls](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/)
 
+* [SVDB](https://github.com/J35P312/SVDB)
+
 Formats / Parsers
 ------------------
 * [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
