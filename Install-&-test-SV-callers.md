@@ -269,7 +269,7 @@ echo ". activate sv-callers; gridss -Xmx31g gridss.CallVariants WORKER_THREADS=$
 |Manta    |1/8/16   |18m 58s/2m 38s/1m 53s|85.5/328.9/496.5M|
 |DELLY    |1        |_DEL_: 20m 19s _DUP_: 1m 29s _INV_: 1m 4s _INS_ : 1h 3m _BND_: 56s|_DEL_: 57 _DUP_: 58.4 _INV_: 48.5 _INS_: 55 _BND_: 48.5M|
 |LUMPY    |1        |9m 6s  |240M      |
-|GRIDSS   |1/8/16   |1h 42m/1h 7m/1h 1m 33s|12.8/10.4/14.7G|
+|GRIDSS   |1/8/16   |1h 42m/1h 7m/1h 2m|12.8/10.4/14.7G|
 
 * chromosome 1 (tumor sample)
 
