@@ -84,3 +84,4 @@ Formats / Parsers
 * [PyVCF](https://pyvcf.readthedocs.io/en/latest/)
 * [Roel Janssen's genomics-data-parser](https://github.com/UMCUGenetics/genomics-data-parser)
 * [Pysam](https://github.com/pysam-developers/pysam) (supports SAM/BAM/VCF/BCF)
+* [cyvcf2](http://brentp.github.io/cyvcf2/)
