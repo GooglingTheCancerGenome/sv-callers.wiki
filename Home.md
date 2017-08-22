@@ -11,6 +11,8 @@ NGS structural variant (SV) callers
 
 * [Wham](https://github.com/zeeev/wham) (C++)
 
+* [TIDDIT](https://github.com/SciLifeLab/TIDDIT) (C++)
+
 * [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wraps Manta, Lumpy, Delly, GRIDSS, Wham 
 
 * [Illumina Analysis Pipeline](https://github.com/UMCUGenetics/IAP) (Perl) wraps Manta and Delly
@@ -21,7 +23,6 @@ NGS structural variant (SV) callers
 
 * [Hartwig Medical Foundation](https://github.com/hartwigmedical)
 
-* [Merging SV calls](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/)
 
 Simulation tools/benchmarks
 --------------------------
@@ -71,6 +72,8 @@ Other useful tools
 * [Sambamba](https://github.com/lomereiter/sambamba)
 
 * [svtools](https://github.com/hall-lab/svtools)
+
+* [merging-sv-calls](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/)
 
 Formats / Parsers
 ------------------
