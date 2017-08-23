@@ -227,7 +227,7 @@ do
 done
 ```
 
-Note: DELLY needs to be called for each SV type separately.
+Note: DELLY has to be called for each SV type separately. To speed up the detection of translocations (BND) DELLY could be executed on each pair of chromosomes.
 
 **Run LUMPY**
 
