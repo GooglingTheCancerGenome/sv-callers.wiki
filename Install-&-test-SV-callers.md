@@ -294,7 +294,7 @@ echo ". activate sv-callers; gridss -Xmx31g gridss.CallVariants WORKER_THREADS=$
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
 |Manta    |1/8/16   |7h/1h 27m/34m 57s|248M/1.6/3.1G|
-|DELLY    |1/2      |_DEL_: 24h 3m/17h 29m _DUP_: 5h 46m/3h 37m _INV_: 5h 49m/3h 58m _INS_: 24h 4m/19h 30m _BND_:./>20h |_DEL_: 432.2/514.8M _DUP_: 409.7/465.8M _INV_: 417.5/468.5M _INS_: 318/324.5M _BND_:./2.6G|
+|DELLY    |1/2      |_DEL_: 24h 3m/17h 29m _DUP_: 5h 46m/3h 37m _INV_: 5h 49m/3h 58m _INS_: 24h 4m/19h 30m _BND_: >48h/>20h |_DEL_: 432.2/514.8M _DUP_: 409.7/465.8M _INV_: 417.5/468.5M _INS_: 318/324.5M _BND_: 1.8/2.6G|
 |LUMPY    |1        |10h 45m|9.4G      |
 |GRIDSS   |1/8/16   |~48h/22h 20m/14h 33m|./40.5/42G  |
 
