@@ -2,9 +2,9 @@
 
 * install [conda](https://conda.io/docs/install/quick.html) via [Miniconda](https://conda.io/miniconda.html) installer (with python 2.7 or 3.6, 64-bit Linux)
 ```
-wget https://repo.continuum.io/miniconda/Miniconda2-latest-Linux-x86_64.sh # python 2.7
-# wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh # python 3.6
-bash Miniconda2-latest-Linux-x86_64.sh
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh # python 3.6
+# wget https://repo.continuum.io/miniconda/Miniconda2-latest-Linux-x86_64.sh # python 2.7
+bash Miniconda3-latest-Linux-x86_64.sh
 source ~/.bashrc
 conda upgrade conda
 ```
