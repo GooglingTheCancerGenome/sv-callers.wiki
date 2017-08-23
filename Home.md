@@ -77,6 +77,8 @@ Other useful tools
 
 * [SVDB](https://github.com/J35P312/SVDB)
 
+* [IGV](http://software.broadinstitute.org/software/igv/)
+
 Formats / Parsers
 ------------------
 * [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
