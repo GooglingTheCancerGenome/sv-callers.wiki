@@ -227,7 +227,7 @@ do
 done
 ```
 
-Note: DELLY must be called for each SV type separately. The runtime could be further improved by parallel execution per chromosome (for INS, INV, DUP and DEL) or on all chromosome pairs (BND = translocation).
+Note: DELLY must be called for each SV type separately. DELLY's runtime can be further improved by parallel execution per chromosome (for INS, INV, DUP and DEL) and per chromosome pairs (BND = translocation).
 
 **Run LUMPY**
 
