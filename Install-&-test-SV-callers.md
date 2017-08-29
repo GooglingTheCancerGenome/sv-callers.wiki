@@ -22,6 +22,9 @@ conda config --add channels bioconda
 conda create --name sv-callers manta delly lumpy-sv gridss sambamba samblaster bwa R
 source activate sv-callers
 ```
+
+Note: To install the latest samtools (v1.5) with the correct bzip2 distribution use `-c conda-forge -c bioconda` options.
+
 ## Test runs
 
 **Compute infra**: HPC at UMC (CentOS Linux rel.7.3)
