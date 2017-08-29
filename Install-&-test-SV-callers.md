@@ -212,8 +212,7 @@ echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | 
 # export OMP_PROC_BIND=TRUE # for >1 OMP_NUM_THREADS
 # qsub ... -pe threaded $OMP_NUM_THREADS
 SV_TYPES=(DEL DUP INV BND INS)
-for t in "${SV_TYPES[@]}"
-do
+for t in "${SV_TYPES[@]}"; do
    echo ". activate sv-callers; delly call -t ${t} -g Homo_sapiens.GRCh37.GATK.illumina.fasta -o delly_chr21_${t}.bcf -x chr21.excl.tsv chr21_pairs.bam" | qsub -N delly-${t}-${OMP_NUM_THREADS} -cwd -V -l h_rt=01:00:00 -l h_vmem=1G
 done
 ```
