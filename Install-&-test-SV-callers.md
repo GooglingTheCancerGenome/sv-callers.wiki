@@ -294,7 +294,7 @@ echo ". activate sv-callers; gridss -Xmx31g gridss.CallVariants WORKER_THREADS=$
 |X|1434/157|21/29|
 |Y|468/66|21/34|
 
-Note: Request at least 1G of memory (`h_vmem`) when using 16 threads to avoid segmentation fault.
+Note: Samtools segfaults when requesting less than 1G `h_vmem` for 16 threads.
 
 * chromosome 21 (tumor sample)
 
