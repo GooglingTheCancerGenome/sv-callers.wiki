@@ -26,6 +26,8 @@ NGS structural variant (SV) callers
 
 Simulation tools/benchmarks
 --------------------------
+*[Survivor](https://github.com/fritzsedlazeck/SURVIVOR)
+
 * [Pysim](https://github.com/xyc0813/pysim/)
 
 * [SCNVSim](https://sourceforge.net/projects/scnvsim/)
