@@ -14,8 +14,6 @@ https://info.hpc.sussex.ac.uk/hpc-guide
 
 https://hpc.oit.uci.edu/
 
-[Snakemake workflows](https://bitbucket.org/johanneskoester/snakemake-workflows)
-
 [SGE Quick Reference](https://hpc.oit.uci.edu/ge-quick-reference.pdf)
 
 [SGE](http://bioinformatics.mdc-berlin.de/intro2UnixandSGE/sun_grid_engine_for_beginners/README.html)  tutorial for beginners
@@ -23,6 +21,10 @@ https://hpc.oit.uci.edu/
 [Intel's ThreadChecker](https://software.intel.com/en-us/articles/intel-thread-checker-documentation/)
 
 [NumPy/SciPy with Intel MKL](https://software.intel.com/en-us/articles/numpyscipy-with-intel-mkl)
+
+[Snakemake workflows](https://bitbucket.org/johanneskoester/snakemake-workflows)
+
+[Xenon tutorial](https://github.com/jspaaks/hands-on-tutorial-xenon)
 
 [BD2KGenomics](https://github.com/BD2KGenomics)
 
