@@ -14,6 +14,8 @@ https://info.hpc.sussex.ac.uk/hpc-guide
 
 https://hpc.oit.uci.edu/
 
+[Snakemake workflows](https://bitbucket.org/johanneskoester/snakemake-workflows)
+
 [SGE Quick Reference](https://hpc.oit.uci.edu/ge-quick-reference.pdf)
 
 [SGE](http://bioinformatics.mdc-berlin.de/intro2UnixandSGE/sun_grid_engine_for_beginners/README.html)  tutorial for beginners
