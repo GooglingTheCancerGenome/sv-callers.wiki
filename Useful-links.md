@@ -35,3 +35,5 @@ https://hpc.oit.uci.edu/
 [Database of Genomic Variants archive (DGVa)](https://www.ebi.ac.uk/dgva)
 
 [Mutalyzer](https://github.com/mutalyzer)
+
+[CIVic](https://civic.genome.wustl.edu)
