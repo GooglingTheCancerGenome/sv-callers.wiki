@@ -33,3 +33,5 @@ https://hpc.oit.uci.edu/
 [Database of Genomic Variants (DGV)](http://dgv.tcag.ca/dgv/app/home)
 
 [Database of Genomic Variants archive (DGVa)](https://www.ebi.ac.uk/dgva)
+
+[Mutalyzer](https://github.com/mutalyzer)
