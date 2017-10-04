@@ -4,6 +4,8 @@
 
 [Application-level CPU profiling](http://gernotklingler.com/blog/gprof-valgrind-gperftools-evaluation-tools-application-level-cpu-profiling-linux/)
 
+[Roofline Performance Model](http://crd.lbl.gov/departments/computer-science/PAR/research/roofline/)
+
 https://computing.llnl.gov/tutorials/parallel_comp/
 
 https://hpc.nih.gov/apps/#ngs
