@@ -113,10 +113,10 @@ prefix: /home/cog/akuzniar/miniconda2/envs/sv-caller
 
 |sv caller|implementation|parallelism|I/O file formats|
 |----|--------------|-----------|---|
-|[Manta](https://github.com/Illumina/manta)|Python/C++|SIMD vec, jobs/tasks (SGE using [pyFlow](https://github.com/Illumina/pyflow))|BAM,CRAM / VCF
+|[Manta](https://github.com/Illumina/manta)|Python/C++|SIMD, [pyFlow](https://github.com/Illumina/pyflow) threads/tasks|BAM,CRAM / VCF
 |[DELLY](https://github.com/dellytools/delly)|C/C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
 |[LUMPY](https://github.com/arq5x/lumpy-sv)|C++|-|BAM / VCF|
-|[GRIDSS](https://github.com/PapenfussLab/gridss)|Python/R/Java|SIMD vec, threads|BAM,CRAM / VCF,BCF|
+|[GRIDSS](https://github.com/PapenfussLab/gridss)|Python/R/Java|SIMD, threads|BAM,CRAM / VCF,BCF|
 
 **Data sets**
 1. Prostate cancer sample
