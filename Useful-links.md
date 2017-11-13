@@ -45,3 +45,5 @@ https://hpc.oit.uci.edu/
 [pycwl](https://github.com/NLeSC/pycwl)
 
 [CWL viewer](https://view.commonwl.org/)
+
+[CWL workflows](https://github.com/EBI-Metagenomics/ebi-metagenomics-cwl/tree/master/workflows)
