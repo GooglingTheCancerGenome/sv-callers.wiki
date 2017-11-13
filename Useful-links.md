@@ -39,3 +39,7 @@ https://hpc.oit.uci.edu/
 [Mutalyzer](https://github.com/mutalyzer)
 
 [CIVic](https://civic.genome.wustl.edu)
+
+[scriptcwl](https://github.com/NLeSC/scriptcwl)
+
+[pycwl](https://github.com/NLeSC/pycwl)
