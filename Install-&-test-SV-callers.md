@@ -17,13 +17,35 @@ conda config --add channels r
 conda config --add channels bioconda
 ```
 
-* create & activate a new environment e.g. `sv-callers` and install the tools into it
+* create a new environment e.g. `sv-callers` and install the tools (latest versions)
 ```
 conda create -n sv-callers manta delly lumpy-sv gridss sambamba samblaster bwa R
 source activate sv-callers
 ```
 
-Note: To install the latest samtools (v1.5) with the correct bzip2 distribution use `-c conda-forge -c bioconda` options.
+Note: To install the latest `samtools` (v1.5) with the correct `bzip2` distribution use `-c conda-forge -c bioconda` options.
+
+or install the tools using `env.yaml`:
+
+```
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - manta=1.1.0
+  - delly=0.7.7
+  - lumpy-sv=0.2.13
+  - samblaster=0.1.24
+  - gridss=1.3.4
+  - bwa=0.7.15
+  - R
+```
+
+```
+conda-env create -n sv-callers -f env.yaml
+```
+
 
 ## Test runs
 
