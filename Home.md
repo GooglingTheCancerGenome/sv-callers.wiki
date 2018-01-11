@@ -26,7 +26,7 @@ NGS structural variant (SV) callers
 
 Simulation tools/benchmarks
 --------------------------
-* [16 SV Caller benchmarks](http://shiny.wehi.edu.au/cameron.d/sv_benchmark/)
+* [16 SV Caller benchmarks](https://github.com/PapenfussLab/sv_benchmark)
 
 * [Pysim](https://github.com/xyc0813/pysim/)
 
