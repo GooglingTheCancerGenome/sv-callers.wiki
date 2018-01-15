@@ -53,6 +53,13 @@ Python [script](https://github.com/GooglingTheCancerGenome/sv-callers/blob/maste
 
 `delly filter -t DEL -f somatic -o t1.pre.bcf -s samples.tsv t1.bcf`
 
+The .tsv file consists of two tab delimited columns:
+```
+Sample-ID     control
+Sample-ID     tumor
+```
+where Sample-ID is the same as in the VCF file for the tumor and normal (control) sample.
+
 **Call step:**
 ```
 MaxVmem: 375 MB
