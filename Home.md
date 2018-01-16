@@ -9,6 +9,8 @@ NGS structural variant (SV) callers
 
 * [GRIDSS](https://github.com/PapenfussLab/gridss) (Java/Python)
 
+* [SV2](https://github.com/dantaki/SV2) (Python/Cython)
+
 * [Wham](https://github.com/zeeev/wham) (C++)
 
 * [TIDDIT](https://github.com/SciLifeLab/TIDDIT) (C++)
