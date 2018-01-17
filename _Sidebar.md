@@ -1,7 +1,9 @@
 [[Home]]
 
-[[Install and test SV callers]]  
-
 [[Specs for running SV callers]]
+
+[[Install and test SV callers]]
+
+[[ Workflow ]]
 
 [[References]]  
