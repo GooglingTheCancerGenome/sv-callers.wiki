@@ -3,8 +3,8 @@
 Here we describe the deployment and execution of the SV calling workflow on SGE- and SLURM-based clusters.
 
 **Install dependencies**
-- conda
-- snakemake
+- conda (via [Miniconda3](https://conda.io/miniconda.html) installer)
+- snakemake (v4.4.0)
 
 ```bash
 conda create -n wf snakemake
