@@ -18,5 +18,5 @@ source activate wf
 snakemake --use-conda --latency-wait 30 --jobs 8 --jobname wf.{rule}.{jobid} --cluster "qsub -cwd -V -pe threaded {threads} -l h_rt=24:00:00 -l h_vmem={resources.mem_mb}M"
 
 # submit SLURM jobs
-snakemake --use-conda --latency-wait 30 --jobs 8 --jobname wf.{rule}.{jobid} --cluster "sbatch --workdir=. --export=ALL -n {threads} --time-min=1440 --mem={resources.mem_mb}" --use-conda --jobs 8
+snakemake --use-conda --latency-wait 30 --jobs 8 --jobname wf.{rule}.{jobid} --cluster "sbatch --workdir=. --export=ALL -n {threads} --time-min=1440 --mem={resources.mem_mb}"
 ```
