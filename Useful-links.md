@@ -22,6 +22,8 @@ https://hpc.oit.uci.edu/
 
 [SLURM tutorial](https://portal.biohpc.swmed.edu/content/guides/slurm/)
 
+[SGE-SLURM conversion table](https://srcc.stanford.edu/sge-slurm-conversion)
+
 [Intel's ThreadChecker](https://software.intel.com/en-us/articles/intel-thread-checker-documentation/)
 
 [NumPy/SciPy with Intel MKL](https://software.intel.com/en-us/articles/numpyscipy-with-intel-mkl)
