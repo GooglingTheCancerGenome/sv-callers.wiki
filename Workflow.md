@@ -7,8 +7,8 @@ Here we describe the deployment and execution of the SV calling workflow on SGE-
 - snakemake (v4.4.0)
 
 ```bash
-conda create -n wf snakemake
-source activate wf
+conda create -n snakemake snakemake
+source activate snakemake
 ```
 
 **Run workflow**
