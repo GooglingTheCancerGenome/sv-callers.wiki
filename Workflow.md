@@ -1,8 +1,9 @@
 ### Description
 
 Here we describe the deployment and execution of the SV calling workflow on SGE- and SLURM-based clusters.
+See the graphical representation of this workflow for one tumor/normal sample pair below:
 
-[Figure. SV workflow](https://github.com/GooglingTheCancerGenome/sv-callers/blob/dev/workflows/snakemake/sv-calling/sv_workflow.svg)
+![SV workflow](https://github.com/GooglingTheCancerGenome/sv-callers/blob/dev/workflows/snakemake/sv-calling/sv_workflow.svg)
 
 **Install dependencies**
 - conda (via [Miniconda3](https://conda.io/miniconda.html) installer)
