@@ -1,7 +1,7 @@
 ### Description
 
-Here we describe the deployment and execution of the SV calling workflow on SGE- and SLURM-based clusters.
-See the graphical representation of this workflow for one tumor/normal sample pair below:
+Here we describe the deployment and execution of a SV calling workflow on SGE- and SLURM-based clusters.
+See the graphical representation of this workflow for one tumor/normal sample pair.
 
 ![SV workflow](https://github.com/GooglingTheCancerGenome/sv-callers/blob/dev/workflows/snakemake/sv-calling/sv_workflow.svg)
 
@@ -15,7 +15,10 @@ source activate snakemake
 ```
 
 **Run workflow**
-- one tumor/normal sample pair requires 8 jobs (i.e. 1 x manta + 1 x lumpy + 1 x gridss + 5 x delly)
+- input: tumor/normal sample pairs (`.bam`) 
+- output: somatic SVs (`.vcf`)
+
+Note: One sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
 
 ```bash
 # submit SGE jobs:
