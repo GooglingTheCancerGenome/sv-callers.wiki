@@ -15,8 +15,8 @@ source activate snakemake
 ```
 
 **Run workflow**
-- input: tumor/normal sample pairs (`.bam`) 
-- output: somatic SVs (`.vcf`)
+- input: tumor/normal sample pairs (`.bam` files) 
+- output: somatic SVs (`.vcf` files)
 
 Note: One sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
 
