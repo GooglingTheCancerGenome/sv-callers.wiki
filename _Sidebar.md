@@ -1,6 +1,6 @@
 [[Home]]
 
-[[Specs for running SV callers]]
+[[Initial tests of SV callers]]
 
 [[Install and test SV callers]]
 
