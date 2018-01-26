@@ -49,7 +49,7 @@ conda-env create -n sv-callers -f env.yaml
 
 ## Test runs
 
-**Compute infra**: HPC at UMC (CentOS Linux rel.7.3)
+**Compute infra**: HPC/UMC Utrecht (CentOS Linux rel.7.3)
 
 **Installed software**
 
