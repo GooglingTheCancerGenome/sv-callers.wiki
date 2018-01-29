@@ -65,6 +65,8 @@ Other useful tools
 ------------------
 * [NCBI Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/)
 
+* [DeepWalk - Deep Learning for Graphs](https://github.com/phanein/deepwalk)
+
 * [svviz](https://github.com/svviz/svviz)
 
 * [ViVar](https://www.cmgg.be/vivar/)
