@@ -29,7 +29,8 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{ru
 # submit SLURM jobs
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} --cluster "sbatch --workdir=. --export=ALL -n {threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
 
-# submit SGE/SLURM jobs via xenon
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} --cluster "xenon..." &>log&
+# submit jobs via xenon middleware: use `gridengine` or `slurm` scheduler
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
+--cluster "xenon scheduler --location local://${PWD} gridengine --queue all.q --max-run-time 1" &>log&
 ```
 [TODO]
