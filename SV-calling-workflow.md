@@ -10,8 +10,9 @@ See the graphical representation of this workflow for one tumor/normal sample pa
 - snakemake (v4.4.0)
 
 ```bash
-conda create -n snakemake snakemake
-source activate snakemake
+conda create -n wf snakemake
+source activate wf
+conda install -c nlesc xenon-cli # optional but recommended;)
 ```
 
 **Run workflow**
@@ -21,15 +22,15 @@ source activate snakemake
 Note: One sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
 
 ```bash
-# submit SGE jobs:
+# submit SGE jobs (not using xenon):
 #   i) vanilla run: set echo_run=1 (default)
 #   ii) SV calling: set echo_run=0 and increase the runtime limit (e.g. a day [in minutes]) 
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} --cluster "qsub -cwd -V -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>log&
 
-# submit SLURM jobs
+# submit SLURM jobs (not using xenon)
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} --cluster "sbatch --workdir=. --export=ALL -n {threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
 
-# submit jobs via xenon middleware with support for schedulers incl. `gridengine` or `slurm`
+# submit jobs via xenon with support for different schedulers incl. `gridengine` and `slurm`
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "xenon scheduler --location local://${PWD} gridengine --queue all.q --max-run-time 1" &>log&
 ```
