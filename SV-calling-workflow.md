@@ -16,10 +16,10 @@ conda install -c nlesc xenon-cli # optional but recommended;)
 ```
 
 **Run workflow**
-- input: tumor/normal sample pairs (`.bam` files) 
+- input: _(T)UMOR/(N)ORMAL_ sample pairs (`.bam` files) 
 - output: somatic SVs (`.vcf` files)
 
-Note: One sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
+Note: One T/M sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
 
 ```bash
 # submit SGE jobs (not using xenon):
@@ -29,7 +29,8 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{ru
 
 # submit SLURM jobs (not using xenon)
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} --cluster "sbatch --workdir=. --export=ALL -n {threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
-
+```
+```bash
 # submit jobs via xenon to enable "seemless" use of different schedulers incl. `gridengine` and `slurm`
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "xenon scheduler --location local://${PWD} gridengine --queue all.q --max-run-time 1" &>log&
