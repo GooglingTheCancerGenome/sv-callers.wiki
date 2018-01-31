@@ -340,10 +340,12 @@ Note: Samtools segfaults when requesting less than 1G `h_vmem` for 16 threads.
 
 |sv caller|# threads|runtime|memory use|
 |---------|---------|-------|----------|
-|Manta    |1/8/16   |././.|././.  |
-|DELLY    |1/2      |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./. |_DEL_:./. _DUP_:./. _INV_:./. _INS_:./. _BND_:./.|
-|LUMPY    |1        |.      |.         |
-|GRIDSS   |1/8/16   |.      |.         |
+|Manta    |24   |1m 21s|772.7M  |
+|DELLY    |2      |_DEL_: 13m 5s _DUP_: 2m 37s _INV_: 2m _INS_: 12m 27s _BND_: 1m 54s |_DEL_: 113.1 _DUP_: 113 _INV_: 113.1 _INS_: 113.1 _BND_: 113.1M|
+|LUMPY    |1        |15m 11s      |169.2M         |
+|GRIDSS   |24   |47m 10s      |25.8G         |
+
+Note: LUMPY failed due to an issue with _tmpspace_.
 
 * all chromosomes (tumor-normal samples)
 
