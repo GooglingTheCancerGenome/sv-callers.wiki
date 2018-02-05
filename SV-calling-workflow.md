@@ -35,5 +35,5 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{ru
 ```bash
 # submit jobs via xenon to enable portability across different schedulers incl. `gridengine` and `slurm`
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
---cluster "xenon scheduler --location local://${PWD} gridengine --queue all.q --max-run-time 1 -option parallel.environment=threaded --option parallel.slots={threads}" &>log&
+--cluster "xenon scheduler gridengine --location local://${PWD} --queue all.q --max-run-time 1 -option parallel.environment=threaded --option parallel.slots={threads}" &>log&
 ```
