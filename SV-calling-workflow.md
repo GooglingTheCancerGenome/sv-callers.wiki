@@ -16,7 +16,7 @@ conda install -c nlesc xenon-cli # optional but recommended;)
 ```
 
 **Run workflow**
-- input: _(T)UMOR/(N)ORMAL_ sample pairs (`.bam` files) 
+- input: (T)umor/(N)normal sample pairs (`.bam` files) 
 - output: somatic SVs (`.vcf` files)
 
 Note: One T/M sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
