@@ -30,7 +30,7 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{ru
 
 # submit SLURM jobs (not using xenon)
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
---cluster "sbatch --workdir=. -n {threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
+--cluster "sbatch --workdir=. --ntasks {threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
 ```
 [IN PROGRESS]
 
