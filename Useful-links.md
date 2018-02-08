@@ -20,7 +20,7 @@ https://hpc.oit.uci.edu/
 
 [SGE](http://bioinformatics.mdc-berlin.de/intro2UnixandSGE/sun_grid_engine_for_beginners/README.html)  tutorial for beginners
 
-[SLURM tutorial](https://portal.biohpc.swmed.edu/content/guides/slurm/)
+SLURM tutorial ([1](https://arcs.virginia.edu/slurm),[2](https://portal.biohpc.swmed.edu/content/guides/slurm/))
 
 [SGE-SLURM conversion table](https://srcc.stanford.edu/sge-slurm-conversion)
 
