@@ -7,10 +7,10 @@ See the graphical representation of this workflow for one tumor/normal sample pa
 
 **Install dependencies**
 - conda (via [Miniconda3](https://conda.io/miniconda.html) installer)
-- snakemake (v4.4.0)
+- snakemake (v4.5.0)
 
 ```bash
-conda create -n wf snakemake
+conda create -n wf snakemake=4.5.0
 source activate wf
 conda install -c nlesc xenon-cli # optional but recommended;)
 ```
