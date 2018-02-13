@@ -234,7 +234,7 @@ echo ". activate sv-callers; ./runWorkflow.py --quiet -m local -j ${THREADS}" | 
 ```
 # enable multi-threading at sample-level, requires more than one BAM file
 # export OMP_NUM_THREADS=1
-# export OMP_PROC_BIND=TRUE # for >1 OMP_NUM_THREADS
+# export OMP_PROC_BIND=true # for >1 OMP_NUM_THREADS
 # qsub ... -pe threaded $OMP_NUM_THREADS
 SV_TYPES=(DEL DUP INV BND INS)
 for t in "${SV_TYPES[@]}"; do
