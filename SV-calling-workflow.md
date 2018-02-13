@@ -22,20 +22,20 @@ conda install -c nlesc xenon-cli # optional but recommended;)
 Note: One T/M sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
 
 ```bash
-# submit SGE jobs (not using xenon):
+# submit SGE jobs
 #   vanilla run: set echo_run=1 (default)
 #   SV calling: set echo_run=0 and increase the runtime limit (e.g. a day [in minutes]) 
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>log&
 
-# submit SLURM jobs (not using xenon)
+# submit SLURM jobs
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "sbatch --workdir=. --cpus-per-task={threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
 ```
-[IN PROGRESS]
 
 ```bash
 # submit jobs via xenon to different schedulers (e.g. `gridengine` or slurm`)
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
 --cluster "xenon scheduler gridengine --location local:// --queue all.q --max-run-time 1 --option parallel.environment=threaded --option parallel.slots={threads} --stderr err.log --stdout out.log" &>log&
 ```
+[IN PROGRESS]
