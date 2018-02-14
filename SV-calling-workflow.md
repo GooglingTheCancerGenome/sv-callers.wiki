@@ -37,6 +37,6 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{ru
 ```bash
 # submit jobs via xenon to different clusters/schedulers (e.g. `gridengine` or slurm`)
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
---cluster "xenon scheduler gridengine --location local:// submit --max-run-time 1 --option parallel.environment=threaded --option parallel.slots={threads} --stderr err.log --stdout out.log" &>log&
+--cluster "xenon scheduler gridengine --location local:// submit --max-run-time 1 --option parallel.environment=threaded --option parallel.slots={threads} --stderr stderr.log --stdout stdout.log" &>log&
 ```
 [IN PROGRESS]
