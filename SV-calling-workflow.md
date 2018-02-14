@@ -22,7 +22,7 @@ git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-cal
    - reference genome (in `.fasta` file)
 - output: somatic SVs (in `.vcf` files)
 
-Note: One pair of T/N samples requires 8 jobs (= 1 x MANTA + 1 x LUMPY + 1 x GRIDSS + 5 x DELLY).
+N.B. One pair of T/N samples requires 8 jobs (i.e. 1 x MANTA + 1 x LUMPY + 1 x GRIDSS + 5 x DELLY).
 
 _SGE cluster_
 
