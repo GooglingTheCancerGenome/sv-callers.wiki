@@ -51,3 +51,5 @@ SLURM tutorial ([1](https://arcs.virginia.edu/slurm),[2](https://portal.biohpc.s
 [CWL viewer](https://view.commonwl.org/)
 
 [CWL workflows](https://github.com/EBI-Metagenomics/ebi-metagenomics-cwl/tree/master/workflows)
+
+[Open-Bio Wiki](https://www.open-bio.org/wiki/Main_Page)
