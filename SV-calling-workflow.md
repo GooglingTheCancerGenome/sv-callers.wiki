@@ -18,8 +18,8 @@ git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-cal
 
 **Run workflow**
 - compute infrastructure: SGE and SLURM clusters
-- input: (T)umor/(N)normal sample pairs (`.bam` files) 
-- output: somatic SVs (`.vcf` files)
+- input: (T)umor/(N)normal sample pairs (in `.bam` files) and a reference genome (in `.fasta` file)
+- output: somatic SVs (in `.vcf` files)
 
 Note: One T/M sample pair requires 8 jobs (= 1 x manta + 1 x lumpy + 1 x gridss + 5 x delly).
 
