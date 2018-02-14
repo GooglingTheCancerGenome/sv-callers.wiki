@@ -17,22 +17,29 @@ git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-cal
 ```
 
 **Run workflow**
+- compute infrastructure: SGE and SLURM clusters
 - input: (T)umor/(N)normal sample pairs (`.bam` files) 
 - output: somatic SVs (`.vcf` files)
 
 Note: One T/M sample pair requires 8 jobs (= 1 x manta + 1 x lumpy + 1 x gridss + 5 x delly).
 
+_SGE cluster_
+
 ```bash
-# submit SGE jobs
 #   vanilla run: set echo_run=1 (default)
 #   SV calling: set echo_run=0 and increase the runtime limit (in minutes) 
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>log&
+```
 
-# submit SLURM jobs
+_SLURM cluster_
+
+```bash
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "sbatch --workdir=. --cpus-per-task={threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
 ```
+
+_Any cluster_
 
 ```bash
 # submit jobs via xenon to different clusters/schedulers (e.g. `gridengine` or slurm`)
