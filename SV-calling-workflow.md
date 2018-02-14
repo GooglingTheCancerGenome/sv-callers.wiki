@@ -13,6 +13,7 @@ See the graphical representation of this workflow for one tumor/normal sample pa
 conda create -n wf snakemake=4.5.0
 source activate wf
 conda install -c nlesc xenon-cli # optional but recommended;)
+git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-callers/snakemake/sv-calling
 ```
 
 **Run workflow**
@@ -24,7 +25,7 @@ Note: One T/M sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss
 ```bash
 # submit SGE jobs
 #   vanilla run: set echo_run=1 (default)
-#   SV calling: set echo_run=0 and increase the runtime limit (e.g. a day [in minutes]) 
+#   SV calling: set echo_run=0 and increase the runtime limit (in minutes) 
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>log&
 
