@@ -20,7 +20,7 @@ git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-cal
 - input: (T)umor/(N)normal sample pairs (`.bam` files) 
 - output: somatic SVs (`.vcf` files)
 
-Note: One T/M sample pair requires 8 jobs (i.e. 1 x manta, 1 x lumpy, 1 x gridss and 5 x delly).
+Note: One T/M sample pair requires 8 jobs (= 1 x manta + 1 x lumpy + 1 x gridss + 5 x delly).
 
 ```bash
 # submit SGE jobs
