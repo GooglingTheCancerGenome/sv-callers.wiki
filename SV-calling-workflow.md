@@ -1,7 +1,6 @@
 ### Description
 
-Here we describe the deployment and execution of a SV calling workflow on SGE- and SLURM-based clusters.
-See the graphical representation of this workflow for one tumor/normal sample pair.
+Here we describe the deployment of a scientific workflow for detecting structural variants (SVs) in whole-genome samples. See the graphical representation of this SV calling workflow for one tumor/normal sample pair (donor).
 
 ![SV workflow](https://github.com/GooglingTheCancerGenome/sv-callers/blob/master/snakemake/sv-calling/sv_workflow.svg)
 
@@ -18,10 +17,12 @@ git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-cal
 
 **Run workflow**
 - compute infrastructure: SGE and SLURM clusters
-- input: (T)umor/(N)normal sample pairs (in `.bam` files) and a reference genome (in `.fasta` file)
+- input:
+   - tumor/normal sample pairs (in `.bam` files)
+   - reference genome (in `.fasta` file)
 - output: somatic SVs (in `.vcf` files)
 
-Note: One T/M sample pair requires 8 jobs (= 1 x manta + 1 x lumpy + 1 x gridss + 5 x delly).
+Note: One pair of T/N samples requires 8 jobs (= 1 x MANTA + 1 x LUMPY + 1 x GRIDSS + 5 x DELLY).
 
 _SGE cluster_
 
