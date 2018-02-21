@@ -48,6 +48,6 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{r
 --cluster "xenon scheduler gridengine --location local:// submit --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
 
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
---cluster "xenon scheduler slurm --location local:// submit --inherit-env  --procs-per-node {threads} --start-single-process --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
+--cluster "xenon scheduler slurm --location local:// submit --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
 ```
 [IN PROGRESS]
