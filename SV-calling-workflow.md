@@ -30,14 +30,14 @@ _SGE cluster_
 #   vanilla run: set echo_run=1 (default)
 #   SV calling: set echo_run=0 and increase the runtime limit e.g. to 60 (in minutes) 
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
---cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>log&
+--cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>smk.log&
 ```
 
 _SLURM cluster_
 
 ```bash
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
---cluster "sbatch --workdir=. --cpus-per-task={threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>log&
+--cluster "sbatch --workdir=. --cpus-per-task={threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>smk.log&
 ```
 
 _Any cluster_
@@ -45,6 +45,6 @@ _Any cluster_
 ```bash
 # submit jobs via xenon to different clusters/schedulers (e.g. `gridengine` or slurm`)
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
---cluster "xenon scheduler gridengine --location local:// submit --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>log&
+--cluster "xenon scheduler gridengine --location local:// submit --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
 ```
 [IN PROGRESS]
