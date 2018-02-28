@@ -136,7 +136,7 @@ prefix: /home/cog/akuzniar/miniconda2/envs/sv-caller
 |sv caller|implementation|parallelism|I/O file formats|
 |----|--------------|-----------|---|
 |[Manta](https://github.com/Illumina/manta)|C++/Python|SIMD, [pyFlow](https://github.com/Illumina/pyflow) tasks|BAM,CRAM / VCF
-|[DELLY](https://github.com/dellytools/delly)|C/C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
+|[DELLY](https://github.com/dellytools/delly)|C++|threads ([OpenMP](http://www.openmp.org/))|BAM / BCF|
 |[LUMPY](https://github.com/arq5x/lumpy-sv)|C/C++/Python|-|BAM / VCF|
 |[GRIDSS](https://github.com/PapenfussLab/gridss)|Java/R/Python|SIMD, threads|BAM,CRAM / VCF,BCF|
 
