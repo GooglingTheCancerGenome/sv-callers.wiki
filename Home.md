@@ -5,9 +5,9 @@ NGS structural variant (SV) callers
 
 * [DELLY](https://github.com/dellytools/delly) (C++)
 
-* [LUMPY](https://github.com/arq5x/lumpy-sv) (C++)
+* [LUMPY](https://github.com/arq5x/lumpy-sv) (C/C++/Python)
 
-* [GRIDSS](https://github.com/PapenfussLab/gridss) (Java/Python)
+* [GRIDSS](https://github.com/PapenfussLab/gridss) (Java/R/Python)
 
 * [SV2](https://github.com/dantaki/SV2) (Python/Cython)
 
