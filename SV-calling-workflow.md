@@ -44,10 +44,10 @@ _Any cluster_
 
 ```bash
 # submit jobs via xenon-cli to different clusters/schedulers (e.g. `gridengine` or slurm`)
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
---cluster "xenon scheduler gridengine --location local:// submit --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 \
+--cluster "xenon scheduler gridengine --location local:// submit --name {rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
 
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 --jobname smk.{rule}.{jobid} \
---cluster "xenon scheduler slurm --location local:// submit --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --working-directory . --stderr stderr-%j.log --stdout stdout-%j.log" &>smk.log&
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 \
+--cluster "xenon scheduler slurm --location local:// submit --name {rule} --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --working-directory . --stderr stderr-%j.log --stdout stdout-%j.log" &>smk.log&
 ```
 [IN PROGRESS]
