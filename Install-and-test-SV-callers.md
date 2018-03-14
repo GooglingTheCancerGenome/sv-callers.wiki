@@ -6,7 +6,7 @@ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh # pyt
 # wget https://repo.continuum.io/miniconda/Miniconda2-latest-Linux-x86_64.sh # python 2.7
 bash Miniconda3-latest-Linux-x86_64.sh
 source ~/.bashrc # add conda to the PATH
-conda upgrade conda
+conda update -y conda
 ```
 
 * set up [bioconda](https://bioconda.github.io) channels
