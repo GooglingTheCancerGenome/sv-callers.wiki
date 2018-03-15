@@ -31,15 +31,15 @@ _SGE cluster_
 #   dummy run: set echo_run=1 (default)
 #   SV calling:
 #     set echo_run=0 and increase the runtime limit e.g. to 60 (in minutes)
-#     selectively enable_callers="['manta','delly']" etc.
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
+#     or selectively enable_callers="['manta','delly']" etc.
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 9 --jobname smk.{rule}.{jobid} \
 --cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>smk.log&
 ```
 
 _SLURM cluster_
 
 ```bash
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 9 --jobname smk.{rule}.{jobid} \
 --cluster "sbatch --workdir=. --cpus-per-task={threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>smk.log&
 ```
 
@@ -47,9 +47,9 @@ _Unified access to compute/storage resources through Xenon CLI_
 
 ```bash
 # SGE cluster
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 \
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  9 \
 --cluster "xenon scheduler gridengine --location local:// submit --name {rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
 
 # SLURM cluster
-snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 \
+snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  9 \
 --cluster "xenon scheduler slurm --location local:// submit --name {rule} --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --working-directory . --stderr stderr-%j.log --stdout stdout-%j.log" &>smk.log&
