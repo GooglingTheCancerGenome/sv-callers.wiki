@@ -2,7 +2,7 @@
 
 Here we describe the deployment of a scientific workflow for detecting structural variants (SVs) in whole-genome samples. See the graphical representation of this SV calling workflow for one tumor/normal sample pair (donor).
 
-![SV workflow](https://github.com/GooglingTheCancerGenome/sv-callers/blob/master/snakemake/sv-calling/sv_workflow.svg)
+![SV workflow](https://github.com/GooglingTheCancerGenome/sv-callers/blob/master/doc/sv_calling_workflow.png)
 
 **Install dependencies**
 - conda (via [Miniconda3](https://conda.io/miniconda.html) installer)
@@ -17,11 +17,11 @@ cd sv-callers/snakemake/sv-calling
 ```
 
 **Run workflow**
-- test environment: SGE and SLURM compute clusters
-- input:
-   - tumor/normal sample pairs (in `.bam` files)
-   - reference genome (in `.fasta` file)
-- output: somatic SVs (in `.vcf` files)
+- **compute infrastructure**: SGE- and SLURM-based clusters
+- **input**:
+   - tumor/normal sample pairs (in `.bam` incl. index files)
+   - reference genome (in `.fasta` inc. index files)
+- **output**: somatic SVs (in `.vcf` incl. index files)
 
 N.B. One pair of T/N samples requires eight SV calling jobs (i.e. 1 x Manta + 1 x LUMPY + 1 x GRIDSS + 5 x DELLY) and one DELLY post-processing job
 
