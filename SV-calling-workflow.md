@@ -6,29 +6,32 @@ Here we describe the deployment of a scientific workflow for detecting structura
 
 **Install dependencies**
 - conda (via [Miniconda3](https://conda.io/miniconda.html) installer)
-- snakemake (v4.5.0)
+- snakemake (v4.7.0)
 
 ```bash
-conda create -n wf snakemake=4.5.0
+conda create -n wf snakemake=4.7.0
 source activate wf
 conda install -c nlesc xenon-cli # optional but recommended;)
-git clone https://github.com/GooglingTheCancerGenome/sv-callers.git && cd sv-callers/snakemake/sv-calling
+git clone https://github.com/GooglingTheCancerGenome/sv-callers.git
+cd sv-callers/snakemake/sv-calling
 ```
 
 **Run workflow**
-- compute infrastructure: SGE and SLURM clusters
+- test environment: SGE and SLURM compute clusters
 - input:
    - tumor/normal sample pairs (in `.bam` files)
    - reference genome (in `.fasta` file)
 - output: somatic SVs (in `.vcf` files)
 
-N.B. One pair of T/N samples requires 8 jobs (i.e. 1 x MANTA + 1 x LUMPY + 1 x GRIDSS + 5 x DELLY).
+N.B. One pair of T/N samples requires eight SV calling jobs (i.e. 1 x Manta + 1 x LUMPY + 1 x GRIDSS + 5 x DELLY) and one DELLY post-processing job
 
 _SGE cluster_
 
 ```bash
-#   vanilla run: set echo_run=1 (default)
-#   SV calling: set echo_run=0 and increase the runtime limit e.g. to 60 (in minutes) 
+#   dummy run: set echo_run=1 (default)
+#   SV calling:
+#     set echo_run=0 and increase the runtime limit e.g. to 60 (in minutes)
+#     selectively enable_callers="['manta','delly']" etc.
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{rule}.{jobid} \
 --cluster "qsub -cwd -pe threaded {threads} -l h_rt=00:01:00 -l h_vmem={resources.mem_mb}M -l tmpspace={resources.tmp_mb}M" &>smk.log&
 ```
@@ -40,14 +43,13 @@ snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs 8 --jobname smk.{ru
 --cluster "sbatch --workdir=. --cpus-per-task={threads} --time-min=1 --mem={resources.mem_mb} --tmp={resources.tmp_mb}M" &>smk.log&
 ```
 
-_Any cluster_
+_Unified access to compute/storage resources through Xenon CLI_
 
 ```bash
-# submit jobs via xenon-cli to different clusters/schedulers (e.g. `gridengine` or slurm`)
+# SGE cluster
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 \
 --cluster "xenon scheduler gridengine --location local:// submit --name {rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
 
+# SLURM cluster
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  8 \
 --cluster "xenon scheduler slurm --location local:// submit --name {rule} --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --working-directory . --stderr stderr-%j.log --stdout stdout-%j.log" &>smk.log&
-```
-[IN PROGRESS]
