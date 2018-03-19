@@ -48,11 +48,11 @@ _Unified access to compute/storage resources through Xenon CLI_
 ```bash
 # SGE cluster
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  9 \
---cluster 'xenon scheduler gridengine --location local:// submit --name {rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --max-memory {resources.mem_mb} --working-directory . --stderr stderr-\\\$JOB_ID.log --stdout stdout-\\\$JOB_ID.log' &>smk.log&
+--cluster 'xenon scheduler gridengine --location local:// submit --name smk.{rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --max-memory {resources.mem_mb} --working-directory . --stderr stderr-\\\$JOB_ID.log --stdout stdout-\\\$JOB_ID.log' &>smk.log&
 
 # SLURM cluster
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  9 \
---cluster 'xenon scheduler slurm --location local:// submit --name {rule} --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --max-memory {resources.mem_mb} --working-directory . --stderr stderr-%j.log --stdout stdout-%j.log' &>smk.log&
+--cluster 'xenon scheduler slurm --location local:// submit --name smk.{rule} --inherit-env --procs-per-node {threads} --start-single-process --max-run-time 1 --max-memory {resources.mem_mb} --working-directory . --stderr stderr-%j.log --stdout stdout-%j.log' &>smk.log&
 ```
 
 **Known issues**: [#54](https://github.com/NLeSC/xenon-cli/issues/54), [#57](https://github.com/NLeSC/xenon-cli/issues/57#issuecomment-365651549)
