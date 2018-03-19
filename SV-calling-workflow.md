@@ -48,7 +48,7 @@ _Unified access to compute/storage resources through Xenon CLI_
 ```bash
 # SGE cluster
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  9 \
---cluster "xenon scheduler gridengine --location local:// submit --name {rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --max-memory {resources.mem_mb} --working-directory . --stderr stderr.log --stdout stdout.log" &>smk.log&
+--cluster 'xenon scheduler gridengine --location local:// submit --name {rule} --inherit-env --option parallel.environment=threaded --option parallel.slots={threads} --max-run-time 1 --max-memory {resources.mem_mb} --working-directory . --stderr stderr-\\\$JOB_ID.log --stdout stdout-\\\$JOB_ID.log' &>smk.log&
 
 # SLURM cluster
 snakemake -C echo_run=1 --use-conda --latency-wait 30 --jobs  9 \
