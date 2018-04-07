@@ -5,7 +5,8 @@
 wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh # python 3.6
 # wget https://repo.continuum.io/miniconda/Miniconda2-latest-Linux-x86_64.sh # python 2.7
 bash Miniconda3-latest-Linux-x86_64.sh
-source ~/.bashrc # add conda to the PATH
+# add conda to the PATH & source the env
+source ~/.bashrc
 conda update -y conda
 ```
 
