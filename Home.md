@@ -77,6 +77,8 @@ Other useful tools
 
 * [ViVar](https://www.cmgg.be/vivar/)
 
+* [Varapp](https://github.com/varapp)
+
 * [Samtools](http://www.htslib.org/)
 
 * [Bamtools](https://github.com/pezmaster31/bamtools)
