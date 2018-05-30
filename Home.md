@@ -91,6 +91,8 @@ Other useful tools
 
 * [merging-sv-calls](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/)
 
+* [RTG-tools](https://github.com/RealTimeGenomics/rtg-tools)
+
 * [SVDB](https://github.com/J35P312/SVDB)
 
 * [IGV](http://software.broadinstitute.org/software/igv/)
