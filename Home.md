@@ -109,3 +109,4 @@ Formats / Parsers
 Other links
 -----------
 * [Genome Reference Consortium](https://www.ncbi.nlm.nih.gov/grc)
+* [ENCODE DAC Blacklisted Regions](https://www.encodeproject.org/annotations/ENCSR636HFF/)
