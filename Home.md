@@ -62,6 +62,8 @@ Simulation tools/benchmarks
 
 * [Google Genomics](http://googlegenomics.readthedocs.io/en/latest/use_cases/discover_public_data/genomic_data_toc.html)
 
+* [GA4GH benchmarking tools](https://github.com/ga4gh/benchmarking-tools)
+
 Alignment/variant call formats
 ------------------------------
 
