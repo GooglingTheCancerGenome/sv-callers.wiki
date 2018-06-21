@@ -64,6 +64,8 @@ Simulation tools/benchmarks
 
 * [GA4GH benchmarking tools](https://github.com/ga4gh/benchmarking-tools)
 
+* [TRUVARI](https://github.com/spiralgenetics/truvari)
+
 Alignment/variant call formats
 ------------------------------
 
