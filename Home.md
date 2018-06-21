@@ -83,6 +83,8 @@ Other useful tools
 
 * [Varapp](https://github.com/varapp)
 
+* [SVanalyze](http://github.com/nhansen/SVanalyzer)
+
 * [Samtools](http://www.htslib.org/)
 
 * [Bamtools](https://github.com/pezmaster31/bamtools)
