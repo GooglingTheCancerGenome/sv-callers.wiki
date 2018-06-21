@@ -99,6 +99,8 @@ Other useful tools
 
 * [RTG-tools](https://github.com/RealTimeGenomics/rtg-tools)
 
+* [vgraph](https://github.com/bioinformed/vgraph)
+
 * [SVDB](https://github.com/J35P312/SVDB)
 
 * [IGV](http://software.broadinstitute.org/software/igv/)
