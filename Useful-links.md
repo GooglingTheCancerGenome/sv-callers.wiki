@@ -40,6 +40,8 @@ SLURM tutorial ([1](https://arcs.virginia.edu/slurm),[2](https://portal.biohpc.s
 
 [Database of Genomic Variants archive (DGVa)](https://www.ebi.ac.uk/dgva)
 
+[European Variation Archive](https://www.ebi.ac.uk/eva/) (EVA)
+
 [Mutalyzer](https://github.com/mutalyzer)
 
 [CIVic](https://civic.genome.wustl.edu)
