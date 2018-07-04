@@ -118,5 +118,6 @@ Formats / Parsers
 
 Other links
 -----------
+* [NCBI's Overview of Structural Variation](https://www.ncbi.nlm.nih.gov/dbvar/content/overview/)
 * [Genome Reference Consortium](https://www.ncbi.nlm.nih.gov/grc)
 * [ENCODE/DAC Blacklisted Regions on hg19](https://www.encodeproject.org/annotations/ENCSR636HFF/)
