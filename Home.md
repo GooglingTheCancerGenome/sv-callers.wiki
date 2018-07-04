@@ -115,6 +115,7 @@ Formats / Parsers
 * [genomics-data-parser](https://github.com/UMCUGenetics/genomics-data-parser)
 * [Pysam](https://github.com/pysam-developers/pysam) (supports SAM/BAM/VCF/BCF)
 * [cyvcf2](http://brentp.github.io/cyvcf2/)
+* [vcf-validator](https://github.com/EBIvariation/vcf-validator)
 
 Other links
 -----------
