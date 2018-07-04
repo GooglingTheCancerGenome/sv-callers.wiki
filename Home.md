@@ -81,7 +81,7 @@ Other useful tools
 
 * [ViVar](https://www.cmgg.be/vivar/)
 
-* [UpSetR](https://github.com/hms-dbmi/UpSetR)
+* [UpSetR](https://github.com/hms-dbmi/UpSetR) | [web-based](http://vcg.github.io/upset/)
 
 * [Varapp](https://github.com/varapp)
 
