@@ -111,6 +111,7 @@ Formats / Parsers
 ------------------
 * [VCFv4.3](https://samtools.github.io/hts-specs/VCFv4.3.pdf)
 * [SAMv1](https://samtools.github.io/hts-specs/SAMv1.pdf)
+* [VEP](http://www.ensembl.org/info/docs/tools/vep/vep_formats.html)
 * [PyVCF](https://pyvcf.readthedocs.io/en/latest/)
 * [genomics-data-parser](https://github.com/UMCUGenetics/genomics-data-parser)
 * [Pysam](https://github.com/pysam-developers/pysam) (supports SAM/BAM/VCF/BCF)
