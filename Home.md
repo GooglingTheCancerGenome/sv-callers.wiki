@@ -17,6 +17,7 @@ NGS structural variant (SV) callers
 
 * [Sniffles](https://github.com/fritzsedlazeck/Sniffles) (C/C++)
 
+* [Kevlar](https://github.com/dib-lab/kevlar) (INDELs only)
 * [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wraps Manta, Lumpy, Delly, GRIDSS, Wham 
 
 * [Illumina Analysis Pipeline](https://github.com/UMCUGenetics/IAP) (Perl) wraps Manta and Delly
