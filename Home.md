@@ -66,6 +66,8 @@ Simulation tools/benchmarks
 
 * [NA12878/NA24385 tumor-like mixture](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/use_cases/mixtures/UMCUTRECHT_NA12878_NA24385_mixture_10052016/README-NA12878_NA24385_mixture.txt) (Hartwig Medical Foundation)
 
+* [Somatic reference standard](https://www.ebi.ac.uk/ega/studies/EGAS00001001385) (COLO829)
+
 * [COSMIC](https://doi.org/10.1093/nar/gku1075)
 
 * [TCGA Mutation Calling Benchmark](https://gdc.cancer.gov/resources-tcga-users/tcga-mutation-calling-benchmark-4-files)
