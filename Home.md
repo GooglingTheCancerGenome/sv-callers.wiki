@@ -21,6 +21,8 @@ NGS structural variant (SV) callers
 
 * [SnowmanSV](https://github.com/broadinstitute/SnowmanSV) (C/C++)
 
+* [SMuFin](http://cg.bsc.es/smufin/) - reference-free detection of SNVs and SVs
+
 * [iCallSV](https://github.com/mskcc/iCallSV) - using DELLY
 
 * [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wraps Manta, Lumpy, Delly, GRIDSS, Wham 
