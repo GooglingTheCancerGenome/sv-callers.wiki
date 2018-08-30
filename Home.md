@@ -23,7 +23,7 @@ NGS structural variant (SV) callers
 
 * [SMuFin](http://cg.bsc.es/smufin/) - reference-free detection of SNVs and SVs
 
-* [Pindel](https://github.com/genome/pindel)
+* [Pindel](https://github.com/genome/pindel) (C++)
 
 * [iCallSV](https://github.com/mskcc/iCallSV) - using DELLY
 
