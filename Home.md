@@ -129,6 +129,7 @@ Formats / Parsers
 * [Pysam](https://github.com/pysam-developers/pysam) (supports SAM/BAM/VCF/BCF)
 * [cyvcf2](http://brentp.github.io/cyvcf2/)
 * [vcf-validator](https://github.com/EBIvariation/vcf-validator)
+* [vcf2db](https://github.com/quinlan-lab/vcf2db)
 
 Other links
 -----------
