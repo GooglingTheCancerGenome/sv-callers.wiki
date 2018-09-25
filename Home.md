@@ -54,6 +54,8 @@ Simulation tools/benchmarks
 
 * [SURVIVOR](https://github.com/fritzsedlazeck/SURVIVOR)
 
+* [SVEngine](https://bitbucket.org/charade/svengine)
+
 * [wgsim](https://github.com/lh3/wgsim)
 
 * http://bcb.io/2015/03/05/cancerval/
