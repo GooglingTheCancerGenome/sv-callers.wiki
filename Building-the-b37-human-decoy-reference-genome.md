@@ -2,6 +2,6 @@ The 30x downsampled [BAM](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878
 
 1. Download the b37 decoy genome ([FASTA](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/b37/human_g1k_v37_decoy.fasta.gz) and [FAI](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/b37/human_g1k_v37_decoy.fasta.fai.gz). Leave the password blank for FTP download.
 2. Download the NIST ERCC sequences (file SRM2374_Sequence_v1.FASTA) [here](https://www-s.nist.gov/srmors/certificates/documents/SRM2374_Sequence_v1.FASTA)
-3. Download the sequence "080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev" from [here](https://github.com/Population-Transcriptomics/C1-CAGE-preview/blob/master/ercc_and_human_rRNA_and_tagdust.fa)
+3. Download the sequence ["080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev"]( sv-callers/scripts/FASTA/080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev.fasta), taken from [here](https://github.com/Population-Transcriptomics/C1-CAGE-preview/blob/master/ercc_and_human_rRNA_and_tagdust.fa)
 4. Remove the sequences NC_007605 and hs37d5 from the b37 decoy genome with this [script](https://github.com/GooglingTheCancerGenome/sv-callers/blob/sandbox/scripts/remove_sequences_by_id.py)
 5. Create a FASTA file with the filtered b37 decoy genome, the SRM2374_Sequence_v1.FASTA file and the file with the sequence "080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev"
