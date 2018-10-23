@@ -109,7 +109,7 @@ Other useful tools
 
 * [svtools](https://github.com/hall-lab/svtools)
 
-* [mergevcf](https://github.com/ljdursi/mergevcf)
+* [mergevcf](https://github.com/ljdursi/mergevcf) (incl. [some examples](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/))
 
 * [merging-sv-calls](http://simpsonlab.github.io/2015/06/15/merging-sv-calls/)
 
