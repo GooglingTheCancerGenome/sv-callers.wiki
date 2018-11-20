@@ -9,6 +9,10 @@ NGS structural variant (SV) callers
 
 * [GRIDSS](https://github.com/PapenfussLab/gridss) (Java/R/Python)
 
+* [PINDEL](https://github.com/genome/pindel) (C++)
+
+* [BreakDancer](https://github.com/genome/breakdancer) (Perl/C++)
+
 * [SV2](https://github.com/dantaki/SV2) (Python/Cython)
 
 * [Wham](https://github.com/zeeev/wham) (C++)
