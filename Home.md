@@ -89,7 +89,7 @@ Alignment/variant call formats
 
 * http://samtools.github.io/hts-specs/
 
-Other useful tools
+Other useful tools/libs
 ------------------
 * [NCBI Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/)
 
@@ -124,6 +124,8 @@ Other useful tools
 * [SVDB](https://github.com/J35P312/SVDB)
 
 * [IGV](http://software.broadinstitute.org/software/igv/)
+
+* [SeqAn](https://github.com/seqan/seqan)
 
 Formats / Parsers
 ------------------
