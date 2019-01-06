@@ -105,6 +105,8 @@ Other useful tools/libs
 
 * [SVanalyze](http://github.com/nhansen/SVanalyzer)
 
+* [MoMI-G](https://github.com/MoMI-G/MoMI-G/) - genome graph browser
+
 * [Samtools](http://www.htslib.org/)
 
 * [Bamtools](https://github.com/pezmaster31/bamtools)
@@ -126,6 +128,8 @@ Other useful tools/libs
 * [IGV](http://software.broadinstitute.org/software/igv/)
 
 * [SeqAn](https://github.com/seqan/seqan)
+
+* [vg](https://github.com/vgteam/vg) - tools for working with genome variation graphs
 
 Formats / Parsers
 ------------------
