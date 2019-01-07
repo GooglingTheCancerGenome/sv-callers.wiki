@@ -71,6 +71,8 @@ Simulation tools/benchmarks
 * [Genome in the Bottle (GIAB)](https://www.nist.gov/programs-projects/genome-bottle) - [Somatic truth set](https://github.com/hbc/projects/tree/master/giab_somatic)
 
 * [NA12878/NA24385 tumor-like mixture](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/use_cases/mixtures/UMCUTRECHT_NA12878_NA24385_mixture_10052016/README-NA12878_NA24385_mixture.txt) (Hartwig Medical Foundation)
+ 
+* [1K Genomes NA12878 SVs](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3)
 
 * [Somatic reference standard](https://www.ebi.ac.uk/ega/studies/EGAS00001001385) (COLO829)
 
