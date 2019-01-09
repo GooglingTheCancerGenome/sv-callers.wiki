@@ -142,6 +142,7 @@ Formats / Parsers
 * [cyvcf2](http://brentp.github.io/cyvcf2/)
 * [vcf-validator](https://github.com/EBIvariation/vcf-validator)
 * [vcf2db](https://github.com/quinlan-lab/vcf2db)
+* [VCF to npy, pandas, hdf5 etc.](https://alimanfoo.github.io/2017/06/14/read-vcf.html)
 
 Other links
 -----------
