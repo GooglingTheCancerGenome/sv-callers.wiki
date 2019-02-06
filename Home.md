@@ -29,6 +29,8 @@ NGS structural variant (SV) callers
 
 * [Pindel](https://github.com/genome/pindel) (C++)
 
+* [CTK](https://bitbucket.org/tobiasmarschall/clever-toolkit)
+
 * [iCallSV](https://github.com/mskcc/iCallSV) - using DELLY
 
 * [bcbio](https://github.com/chapmanb/bcbio-nextgen):[sv pipeline](https://bcbio-nextgen.readthedocs.io/en/latest/contents/pipelines.html#structural-variant-calling) (Python) wraps Manta, Lumpy, Delly, GRIDSS, Wham 
