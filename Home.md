@@ -29,6 +29,8 @@ NGS structural variant (SV) callers
 
 * [Pindel](https://github.com/genome/pindel) (C++)
 
+* [GROM](https://osf.io/6rtws/)
+
 * [CTK](https://bitbucket.org/tobiasmarschall/clever-toolkit)
 
 * [iCallSV](https://github.com/mskcc/iCallSV) - using DELLY
