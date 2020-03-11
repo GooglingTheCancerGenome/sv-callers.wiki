@@ -19,7 +19,7 @@ We want to include two additional samples:
  
 ### Truth sets:
 * [HG002_SVs_Tier1_v0.6](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz). This is the truth set used in the [Cameron2019](https://www.nature.com/articles/s41467-019-11146-4) benchmark.
-* [nstd167](https://ftp.ncbi.nlm.nih.gov/pub/dbVar/data/Homo_sapiens/by_study/vcf/nstd167.GRCh37.variant_call.vcf.gz), on [dbVar](https://www.ncbi.nlm.nih.gov/sites/dbvarapp/studies/nstd167/). This is the most recent truth set derived from the [PacBio CCS reads](https://www.nature.com/articles/s41587-019-0217-9).
+* [nstd167](https://ftp.ncbi.nlm.nih.gov/pub/dbVar/data/Homo_sapiens/by_study/vcf/nstd167.GRCh37.variant_call.vcf.gz), on [dbVar](https://www.ncbi.nlm.nih.gov/sites/dbvarapp/studies/nstd167/). This is the most recent truth set derived from the [PacBio CCS reads](https://www.nature.com/articles/s41587-019-0217-9). Note: Both datasets contain INS and DEL.
 
 ## CHM1_CHM13
 ### BAM files
