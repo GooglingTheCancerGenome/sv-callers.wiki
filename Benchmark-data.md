@@ -8,7 +8,7 @@ We want to include two additional samples:
 
 ## NA24385/HG002
 ### BAM files
-* **[chosen]** HG002 2x250 bp paired end reads mapped on the [hs37d5](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz) reference sequence. This is the BAM file that is used in the HiFi (PacBio CCS reads) [publication](https://www.nature.com/articles/s41587-019-0217-9).
+* **[chosen: longer reads]** HG002 2x250 bp paired end reads mapped on the [hs37d5](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz) reference sequence. This is the BAM file that is used in the HiFi (PacBio CCS reads) [publication](https://www.nature.com/articles/s41587-019-0217-9).
   - [BAM](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_Illumina_2x250bps/novoalign_bams/HG002.hs37d5.2x250.bam)
   - [BAI](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_Illumina_2x250bps/novoalign_bams/HG002.hs37d5.2x250.bam.bai)
   - [README](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_Illumina_2x250bps/novoalign_bams/README_update_feb2019)
@@ -25,8 +25,8 @@ We want to include two additional samples:
 ## CHM1_CHM13
 ### BAM files
 Two BAM files from the study are available at the [ENA Project PRJEB13208](https://www.ebi.ac.uk/ena/data/view/PRJEB13208). For these BAM files, the GRCh37 reference genome was used. See section "Calling SNPs and short indels from Illumina data" of the [publication](https://www.nature.com/articles/s41592-018-0054-7). There are two sequencing libraries: CHM1_CHM13_2 ([ERR1341796](https://www.ebi.ac.uk/ena/data/view/ERR1341796)) and CHM1_CHM13_3 ([ERR1341793](https://www.ebi.ac.uk/ena/data/view/ERR1341793))
-  - **[to be checked]** CHM1_CHM13_2: [BAM](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341796/CHM1_CHM13_2.bam) and [BAI](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341796/CHM1_CHM13_2.bam.bai)
-  - **[to be checked]** CHM1_CHM13_3: [BAM](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341793/CHM1_CHM13_3.bam) and [BAI](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341793/CHM1_CHM13_3.bam.bai)
+  - **[chosen: higher coverage and base quality]** CHM1_CHM13_2: [BAM](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341796/CHM1_CHM13_2.bam) and [BAI](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341796/CHM1_CHM13_2.bam.bai)
+  - CHM1_CHM13_3: [BAM](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341793/CHM1_CHM13_3.bam) and [BAI](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR134/ERR1341793/CHM1_CHM13_3.bam.bai)
 
 [Homo_sapiens_assembly19](http://www.broadinstitute.org/ftp/pub/seq/references/Homo_sapiens_assembly19.fasta) available at the Broad Institute is the reference genome used in both BAM files.
 
