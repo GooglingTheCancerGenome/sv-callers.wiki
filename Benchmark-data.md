@@ -32,3 +32,5 @@ Two BAM files from the study are available at the [ENA Project PRJEB13208](https
 
 ### Truth sets
 * **[chosen]** [nstd137](https://www.ncbi.nlm.nih.gov/dbvar/studies/nstd137/) relative to [GRCh37](ftp://ftp.ncbi.nlm.nih.gov/pub/dbVar/data/Homo_sapiens/by_study/vcf/nstd137.GRCh37.variant_call.vcf.gz) and to [GRCh38](ftp://ftp.ncbi.nlm.nih.gov/pub/dbVar/data/Homo_sapiens/by_study/vcf/nstd137.GRCh38.variant_call.vcf.gz) published [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411763/). [This](http://eichlerlab.gs.washington.edu/publications/Huddleston2016/structural_variants/CHM1_CHM13_pseudodiploid_SVs.vcf.gz) is the CHM1_CHM13 truth set relative to the GRCh38 reference genome that is used in the [Cameron2019](https://www.nature.com/articles/s41467-019-11146-4) benchmark.
+
+[test](files/testdata/CHM1_CHM13_2_metrics/CHM1_CHM13_2_metrics.insert_size_histogram.pdf "Test")
