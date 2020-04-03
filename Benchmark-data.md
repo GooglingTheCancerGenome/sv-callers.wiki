@@ -2,7 +2,7 @@ For cell line data, we already included in sv-callers the GiaB sample [NA12878/H
 
 We want to include two additional samples:
 
-1. [NA24385/HG002](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24385&Product=DNA) from GiaB
+1. [NA24385/HG002](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24385&Product=DNA) from GiaB _AK: try to find the corresponding entry in the ENA database_
 
 2. The synthetic diploid sample CHM1_CHM13 derived from two [complete hydatidiform mole](https://www.sciencedirect.com/science/article/pii/S0888754301966765?via%3Dihub) (CHM) cell lines: [CHM1](https://genome.cshlp.org/content/24/12/2066.full) and CHM13
 
