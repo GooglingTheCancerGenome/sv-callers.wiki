@@ -17,7 +17,7 @@ We want to include two additional samples:
   - [BAI](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.60x.1.bam.bai)
   - [README](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/README_NHGRI_Novoalign_bams)
 
-_AK: check with the GIAB/NCBI SRA team how to refer to the BAM file (if at all possible) or (indirectly) via FASTQ files as done for the NA12878 sample in our paper ([ENA:SRX1049768](https://identifiers.org/ena.embl/SRX1049768)-[SRX1049855](https://identifiers.org/ena.embl/SRX1049855); [BioProject:PRJNA200694](https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA200694))._
+_AK: check with the GIAB/NCBI SRA team how to refer to the BAM file (if at all possible) or (indirectly) via FASTQ files as required in our PeerJ paper for the NA12878 sample ([ENA:SRX1049768](https://identifiers.org/ena.embl/SRX1049768)-[SRX1049855](https://identifiers.org/ena.embl/SRX1049855); [BioProject:PRJNA200694](https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA200694))._
 
 
 ### Truth sets:
