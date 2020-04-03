@@ -4,8 +4,6 @@ We want to include two additional samples:
 
 1. [NA24385/HG002](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24385&Product=DNA) from GiaB 
 
-_AK: let's try to find the corresponding entry in the ENA database_ ([BioProject:PRJNA200694](https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA200694))
-
 2. The synthetic diploid sample CHM1_CHM13 derived from two [complete hydatidiform mole](https://www.sciencedirect.com/science/article/pii/S0888754301966765?via%3Dihub) (CHM) cell lines: [CHM1](https://genome.cshlp.org/content/24/12/2066.full) and CHM13
 
 ## NA24385/HG002
@@ -18,7 +16,10 @@ _AK: let's try to find the corresponding entry in the ENA database_ ([BioProject
   - [BAM](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.60x.1.bam)
   - [BAI](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.60x.1.bam.bai)
   - [README](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/README_NHGRI_Novoalign_bams)
- 
+
+_AK: check with the GIAB/NCBI SRA team how to refer to the BAM file (if at all possible) or (indirectly) via FASTQ files as done for the NA12878 sample in our paper ([ENA:SRX1049768](https://identifiers.org/ena.embl/SRX1049768)-[SRX1049855](https://identifiers.org/ena.embl/SRX1049855); [BioProject:PRJNA200694](https://www.ncbi.nlm.nih.gov/bioproject/?term=PRJNA200694))._
+
+
 ### Truth sets:
 * [HG002_SVs_Tier1_v0.6](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/HG002_SVs_Tier1_v0.6.vcf.gz). This is the truth set used in the [Cameron2019](https://www.nature.com/articles/s41467-019-11146-4) benchmark.
 * **[chosen]** [nstd167](https://ftp.ncbi.nlm.nih.gov/pub/dbVar/data/Homo_sapiens/by_study/vcf/nstd167.GRCh37.variant_call.vcf.gz), on [dbVar](https://www.ncbi.nlm.nih.gov/sites/dbvarapp/studies/nstd167/). This is the most recent truth set derived from the [PacBio CCS reads](https://www.nature.com/articles/s41587-019-0217-9). Note: Both datasets contain INS and DEL.
