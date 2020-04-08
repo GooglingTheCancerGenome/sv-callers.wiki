@@ -95,6 +95,8 @@ Simulation tools/benchmarks
 
 * [TRUVARI](https://github.com/spiralgenetics/truvari)
 
+* [CHM](https://github.com/lh3/CHM-eval)
+
 Alignment/variant call formats
 ------------------------------
 
