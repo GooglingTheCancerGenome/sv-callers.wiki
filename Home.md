@@ -9,7 +9,7 @@ NGS structural variant (SV) callers
 
 * [GRIDSS](https://github.com/PapenfussLab/gridss) (Java/R/Python)
 
-* [smoove](https://github.com/brentp/smoove)
+* [Smoove](https://github.com/brentp/smoove)
 
 * [PINDEL](https://github.com/genome/pindel) (C++)
 
