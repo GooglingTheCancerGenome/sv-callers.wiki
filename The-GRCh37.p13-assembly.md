@@ -13,3 +13,9 @@
 - Molecule name: Mitochondrion MT  
 - GenBank ID: J01415.2
 - RefSeq ID: NC_012920.1
+
+Reconstructing UBEC "Homo_sapiens.GRCh37.GATK.illumina.fasta":
+1. downloading chromosome sequences for GRCh37.p13 in FASTA format from [NCBI](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.25/#/def);
+2. renaming FASTA headers with chromosome names, as in "Homo_sapiens.GRCh37.GATK.illumina.fasta";
+3. adding [NC_012920.1](https://www.ncbi.nlm.nih.gov/nuccore/251831106) as "MT";
+4. compute md5 checksum
