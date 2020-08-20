@@ -11,6 +11,6 @@ and [FAI](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/b37/human_g1k_
 
 `echo '080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev' > seq.list`
 
-`seqtk subseq ercc_and_human_rRNA_and_tagdust.fa seq.list > 080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev.fasta`
+`seqtk subseq -l 60 ercc_and_human_rRNA_and_tagdust.fa seq.list > 080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev.fasta`
  
 6. Concatenate the files `human_g1k_v37_decoy_filtered_short_header.fasta`, `SRM2374_Sequence_v1.FASTA` and `080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev.fasta` into a single file named `b37_human_decoy_reference.fasta`.
