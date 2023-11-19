@@ -4,7 +4,7 @@ The 30x down-sampled [BAM](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA1287
 and [FAI](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/b37/human_g1k_v37_decoy.fasta.fai.gz) files of the reference genome `human_g1k_v37_decoy`. Leave the password field blank to download from the FTP server;
 2. Remove the sequences `NC_007605` and `hs37d5` from the human_g1k_v37_decoy genome with this [script](https://github.com/GooglingTheCancerGenome/sv-callers/blob/sandbox/scripts/remove_sequences_by_id.py), resulting in a file `human_g1k_v37_decoy_filtered.fasta`;
 3. Keep only the chromosome names in the FASTA headers: `awk '{print $1}' human_g1k_v37_decoy_filtered.fasta > human_g1k_v37_decoy_filtered_short_header.fasta`
-4. Download the NIST ERCC sequences in [FASTA](https://www-s.nist.gov/srmors/certificates/documents/SRM2374_Sequence_v1.FASTA) format. The file is called `SRM2374_Sequence_v1.FASTA`.
+4. Download the NIST ERCC sequences in [FASTA](https://tsapps.nist.gov/srmext/certificates/documents/SRM2374_Sequence_v1.FASTA) format. The file is called `SRM2374_Sequence_v1.FASTA`.
 5. seqtk is used to extract the sequence with header `080418_Consensus_Vector_Sequence_NIST_SEQUENCING_ASSEMBLY_noRestrict_rev` from the file `ercc_and_human_rRNA_and_tagdust.fa` as follows:
  
 `wget https://raw.githubusercontent.com/Population-Transcriptomics/C1-CAGE-preview/master/ercc_and_human_rRNA_and_tagdust.fa`
