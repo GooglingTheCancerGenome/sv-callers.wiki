@@ -1,4 +1,8 @@
-The 30x down-sampled [BAM](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/NIST_NA12878_HG001_HiSeq_300x/RMNISTHS_30xdownsample.bam) file of the NA12878 GIAB pilot sample does not have a reference genome associated to it. Therefore, the following steps are required to gather the necessary sequences:
+The 30x down-sampled [BAM](ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/NIST_NA12878_HG001_HiSeq_300x/RMNISTHS_30xdownsample.bam) file of the NA12878 GIAB pilot sample does not have a reference genome associated to it.
+
+[This script](https://github.com/GooglingTheCancerGenome/sv-channels/blob/vcf2bedpe_fix/scripts/utils/create_reference_for_RMNISTHS_30xdownsample.sh) is used to create it.
+
+The following steps are required to gather the necessary sequences:
 
 1. Download the [FASTA](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/b37/human_g1k_v37_decoy.fasta.gz) 
 and [FAI](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/b37/human_g1k_v37_decoy.fasta.fai.gz) files of the reference genome `human_g1k_v37_decoy`. Leave the password field blank to download from the FTP server;
